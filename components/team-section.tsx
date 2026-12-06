@@ -43,6 +43,13 @@ const teamMembers = [
     instagram: "https://www.instagram.com/adem_j1b1l?igsh=MW9qbHE0c3B6M210bQ==",
   },
   {
+    id: 11,
+    name: "Adam Hassain",
+    key: "adamHassain",
+    image: "/images/adam-hassain.jpg",
+    instagram: "https://www.instagram.com/",
+  },
+  {
     id: 7,
     name: "Karim Charrou",
     key: "karim",
@@ -107,6 +114,13 @@ export default function TeamSection() {
                   alt={member.name}
                   fill
                   className="object-cover object-center"
+                />
+              ) : member.name === "Adam Hassain" ? (
+                <Image
+                  src={member.image || "/placeholder.svg"}
+                  alt={member.name}
+                  fill
+                  className="object-cover object-top"
                 />
               ) : (
                 // Style pour tous les autres membres - focus sur le centre pour voir le visage

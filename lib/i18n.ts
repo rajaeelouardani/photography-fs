@@ -189,6 +189,10 @@ export const translations = {
           role: "Photographe et Vidéographe",
           bio: "Photographe et vidéographe passionné, spécialisé dans la capture d'images et de vidéos créatives. Il apporte une expertise technique et artistique au club, contribuant à la production de contenus visuels de qualité.",
         },
+        adamHassain: {
+          role: "Photographe",
+          bio: "Photographe du Photography Club FSM. Il couvre les portraits et les événements du club, avec une attention particulière aux personnes et aux lieux.",
+        },
         karim: {
           role: "Photographe",
           bio: "Photographe passionné avec un talent pour capturer des moments authentiques et expressifs. Il apporte sa créativité et son savoir-faire technique au club, contribuant à enrichir notre collection photographique.",
@@ -1080,6 +1084,10 @@ export const translations = {
           role: "مصور ومصور فيديو",
           bio: "مصور ومصور فيديو شغوف، متخصص في التقاط الصور والفيديوهات الإبداعية. يجلب خبرة تقنية وفنية للنادي، ويساهم في إنتاج محتوى بصري عالي الجودة.",
         },
+        adamHassain: {
+          role: "مصور",
+          bio: "مصور في نادي التصوير الفوتوغرافي FSM. يغطّي صور البورتريه وفعاليات النادي، مع اهتمام خاص بالأشخاص والأماكن.",
+        },
         karim: {
           role: "مصور",
           bio: "مصور شغوف بموهبة في التقاط لحظات أصيلة ومعبرة. يجلب إبداعه وخبرته التقنية للنادي، ويساهم في إثراء مجموعتنا الفوتوغرافية.",
@@ -1628,6 +1636,10 @@ export const translations = {
         adam: {
           role: "Photographer and Videographer",
           bio: "Passionate photographer and videographer, specialized in capturing creative images and videos. He brings technical and artistic expertise to the club, contributing to the production of high-quality visual content.",
+        },
+        adamHassain: {
+          role: "Photographer",
+          bio: "Photographer at the Photography Club FSM. He covers the club's portraits and events, with close attention to people and places.",
         },
         karim: {
           role: "Photographer",
