@@ -29,3 +29,13 @@ next-env.d.ts
 # test files
 test-email.js
 *.text
+
+# SSH material that must not be published
+photography
+photography.pub
+rajaegithub.text
+rajaegithub.text.pub
+/ssh-add
+/ssh-keygen
+/Start-Service
+/git
