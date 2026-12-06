@@ -123,6 +123,39 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="py-16 px-4 md:px-8 bg-white dark:bg-gray-900">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center mb-10">
+            <div className="relative h-[420px] rounded-lg overflow-hidden shadow-lg">
+              <Image
+                src="/images/karting-01.jpg"
+                alt={t("home.karting.posterAlt")}
+                fill
+                className="object-cover object-top"
+              />
+            </div>
+            <div>
+              <p className="text-red-600 dark:text-red-400 font-semibold mb-3">{t("home.karting.date")}</p>
+              <h2 className="text-3xl font-bold mb-4 text-gray-900 dark:text-white">{t("home.karting.title")}</h2>
+              <p className="text-lg mb-4 text-gray-700 dark:text-gray-300">{t("home.karting.subtitle")}</p>
+              <p className="text-lg mb-6 text-gray-700 dark:text-gray-300">{t("home.karting.description")}</p>
+              <Button asChild className="bg-red-600 dark:bg-red-700 hover:bg-red-700 dark:hover:bg-red-600 text-white">
+                <a href="https://riduge.online/karting#phototheque" target="_blank" rel="noopener noreferrer">
+                  {t("home.karting.gallery")}
+                </a>
+              </Button>
+            </div>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+            {["karting-02.jpg", "karting-03.jpg", "karting-04.jpg", "karting-05.jpg", "karting-06.jpg", "karting-07.jpg", "karting-08.jpg"].map((file) => (
+              <div key={file} className="relative h-56 md:h-64 rounded-lg overflow-hidden">
+                <Image src={`/images/${file}`} alt={t("home.karting.photoAlt")} fill className="object-cover" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Map & Contact */}
       <section className="py-16 px-4 md:px-8 max-w-7xl mx-auto bg-white dark:bg-gray-900">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">

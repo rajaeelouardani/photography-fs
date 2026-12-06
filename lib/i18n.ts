@@ -69,6 +69,15 @@ export const translations = {
         title: "Nos partenaires",
         seeAll: "Voir tous nos partenaires",
       },
+      karting: {
+        title: "Karting universitaire",
+        date: "15 novembre 2026",
+        subtitle: "Photographies de la 3e compétition VGK Mansouria, organisée par RIDUGE et VGK Village.",
+        description: "Le Photography Club FSM a couvert le championnat étudiants, universitaires et grandes écoles sur la piste VGK à Mansouria : essais, grille de départ, course et remise des trophées.",
+        gallery: "Voir la photothèque",
+        posterAlt: "Affiche de la 3e compétition de karting VGK Mansouria, 15 novembre 2026",
+        photoAlt: "Photographie du championnat universitaire de karting",
+      },
     },
     footer: {
       description: "Le Photography Club FSM est dédié à l'art de la photographie et de la vidéographie au sein de la Faculté des Sciences de Meknès.",
@@ -606,6 +615,15 @@ export const translations = {
       partners: {
         title: "شركاؤنا",
         seeAll: "عرض جميع شركائنا",
+      },
+      karting: {
+        title: "كارتينغ جامعي",
+        date: "15 نوفمبر 2026",
+        subtitle: "صور المسابقة الثالثة VGK المنصورية، من تنظيم RIDUGE و VGK Village.",
+        description: "غطى نادي التصوير FSM بطولة الطلبة والجامعات والمدارس العليا على حلبة VGK بالمنصورية: التجارب، شبكة الانطلاق، السباق وتوزيع الكؤوس.",
+        gallery: "عرض مكتبة الصور",
+        posterAlt: "ملصق المسابقة الثالثة للكارتينغ VGK المنصورية، 15 نوفمبر 2026",
+        photoAlt: "صورة من بطولة الكارتينغ الجامعية",
       },
     },
     footer: {
@@ -1150,6 +1168,15 @@ export const translations = {
       partners: {
         title: "Our partners",
         seeAll: "See all our partners",
+      },
+      karting: {
+        title: "University karting",
+        date: "15 November 2026",
+        subtitle: "Photographs of the 3rd VGK Mansouria competition, organized by RIDUGE and VGK Village.",
+        description: "Photography Club FSM covered the student, university and grandes écoles championship at the VGK track in Mansouria: practice, the starting grid, the race and the trophy ceremony.",
+        gallery: "View the photo library",
+        posterAlt: "Poster for the 3rd VGK Mansouria karting competition, 15 November 2026",
+        photoAlt: "Photograph from the university karting championship",
       },
     },
     footer: {

@@ -37,6 +37,11 @@ const partners = [
     logo: "/images/umi-mun-logo.png",
     url: "https://umi-mun.online",
   },
+  {
+    name: "RIDUGE",
+    logo: "/images/riduge-logo.png",
+    url: "https://riduge.online/",
+  },
 ]
 
 export default function PartnerLogos() {

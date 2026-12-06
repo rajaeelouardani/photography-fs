@@ -71,6 +71,15 @@ const partners = [
     website: "https://umi-mun.online",
     type: "Club universitaire",
   },
+  {
+    id: 8,
+    name: "RIDUGE",
+    description:
+      "RIDUGE, Rallye International des Universités et des Grandes Écoles, réunit les étudiants sur des rallyes citoyens depuis 2011. Le 15 novembre 2026, avec VGK Village, il a organisé la 3e compétition de karting universitaire à Mansouria, dont le Photography Club FSM a réalisé les photographies.",
+    logo: "/images/riduge-logo.png",
+    website: "https://riduge.online/",
+    type: "Organisateur",
+  },
 ]
 
 export default function PartnersPage() {
