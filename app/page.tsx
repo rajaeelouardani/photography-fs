@@ -147,7 +147,7 @@ export default function HomePage() {
             </div>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-            {["karting-02.jpg", "karting-03.jpg", "karting-04.jpg", "karting-05.jpg", "karting-06.jpg", "karting-07.jpg", "karting-08.jpg"].map((file) => (
+            {["karting-02.jpg", "karting-03.jpg", "karting-04.jpg", "karting-05.jpg", "karting-09.jpg", "karting-06.jpg", "karting-07.jpg", "karting-08.jpg"].map((file) => (
               <div key={file} className="relative h-56 md:h-64 rounded-lg overflow-hidden">
                 <Image src={`/images/${file}`} alt={t("home.karting.photoAlt")} fill className="object-cover" />
               </div>

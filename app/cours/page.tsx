@@ -181,8 +181,8 @@ export default function CoursesPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div className="relative rounded-xl overflow-hidden aspect-[4/3] shadow-lg">
               <Image
-                src="/images/photo-workshop.jpeg"
-                alt="Atelier pratique de photographie"
+                src="/images/cours-salle-1.jpg"
+                alt="Cours de photographie en salle"
                 fill
                 className="object-cover"
               />
@@ -206,6 +206,13 @@ export default function CoursesPage() {
                 <Link href="/contact">{t("courses.registerWorkshops")}</Link>
               </Button>
             </div>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8">
+            {["cours-salle-2.jpg", "cours-salle-3.jpg", "cours-salle-4.jpg"].map((file) => (
+              <div key={file} className="relative aspect-[4/3] rounded-xl overflow-hidden shadow-lg">
+                <Image src={`/images/${file}`} alt="Cours de photographie en salle" fill className="object-cover" />
+              </div>
+            ))}
           </div>
         </div>
 
