@@ -136,6 +136,8 @@ export const translations = {
     },
     about: {
       title: "À propos du club",
+      heroTitle: "Photography Club FSM",
+      heroTagline: "Capturer l'instant, partager la passion, inspirer la créativité",
       hero: {
         title: "Photography Club FSM",
         tagline: "Capturer l'instant, partager la passion, inspirer la créativité",
