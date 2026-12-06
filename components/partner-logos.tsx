@@ -51,16 +51,16 @@ const partners = [
 
 export default function PartnerLogos() {
   return (
-    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 items-center">
+    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 items-stretch">
       {partners.map((partner) => (
         <Link
           key={partner.name}
           href={partner.url}
-          className="group relative h-24 flex items-center justify-center p-4 bg-white dark:bg-gray-900 rounded-lg shadow-sm dark:shadow-gray-800/50 hover:shadow-md dark:hover:shadow-gray-700/50 transition-shadow border border-gray-200 dark:border-gray-700"
+          className="group flex flex-col items-center justify-center gap-3 p-4 bg-white dark:bg-gray-900 rounded-lg shadow-sm dark:shadow-gray-800/50 hover:shadow-md dark:hover:shadow-gray-700/50 transition-shadow border border-gray-200 dark:border-gray-700"
           target="_blank"
           rel="noopener noreferrer"
         >
-          <div className="relative h-full w-full">
+          <div className="relative h-16 w-full">
             <Image
               src={partner.logo || "/placeholder.svg"}
               alt={`Logo ${partner.name}`}
@@ -68,6 +68,9 @@ export default function PartnerLogos() {
               className="object-contain transition-transform group-hover:scale-105"
             />
           </div>
+          <span className="text-sm font-medium text-center leading-tight text-gray-800 dark:text-gray-200">
+            {partner.name}
+          </span>
         </Link>
       ))}
     </div>
