@@ -67,6 +67,47 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="py-16 px-4 md:px-8 bg-gray-950">
+        <div className="max-w-7xl mx-auto">
+          <h2 className="text-3xl font-bold mb-10 text-center text-white">{t("home.upcoming.title")}</h2>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+            <div className="relative aspect-square w-full max-w-xl mx-auto rounded-lg overflow-hidden shadow-2xl">
+              <Image
+                src="/images/seance-premiere.png"
+                alt={t("home.upcoming.posterAlt")}
+                fill
+                className="object-cover"
+              />
+            </div>
+            <div>
+              <p className="inline-block rounded-full bg-red-600 px-3 py-1 text-sm font-semibold text-white mb-4">
+                {t("home.upcoming.badge")}
+              </p>
+              <p className="text-red-500 font-semibold mb-2">
+                {t("home.upcoming.date")} · {t("home.upcoming.time")}
+              </p>
+              <h3 className="text-3xl font-bold mb-3 text-white">{t("home.upcoming.eventTitle")}</h3>
+              <p className="text-gray-300 mb-4">{t("home.upcoming.place")}</p>
+              <p className="text-lg mb-6 text-gray-200">{t("home.upcoming.description")}</p>
+              <p className="text-sm font-semibold uppercase tracking-wide text-gray-400 mb-3">
+                {t("home.upcoming.program")}
+              </p>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-8 text-gray-200">
+                {["item1", "item2", "item3", "item4", "item5", "item6", "item7"].map((item) => (
+                  <li key={item} className="flex items-start gap-2">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-red-500" />
+                    <span>{t(`home.upcoming.${item}`)}</span>
+                  </li>
+                ))}
+              </ul>
+              <Button asChild size="lg" className="bg-red-600 hover:bg-red-700 text-white">
+                <Link href="/inscription">{t("home.upcoming.register")}</Link>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* News Section */}
       <section className="py-16 px-4 md:px-8 bg-gray-100 dark:bg-gray-800">
         <div className="max-w-7xl mx-auto">
