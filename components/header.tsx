@@ -27,6 +27,7 @@ const navigationKeys = [
   { key: "courses", href: "/cours" },
   { key: "camera3d", href: "/3d-camera" },
   { key: "partners", href: "/partners" },
+  { key: "join", href: "/inscription" },
   { key: "contact", href: "/contact" },
 ]
 

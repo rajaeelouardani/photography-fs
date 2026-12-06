@@ -70,6 +70,11 @@ export default function Footer() {
               </Link>
             </li>
             <li>
+              <Link href="/inscription" className="text-sm hover:text-red-500 dark:hover:text-red-400 transition-colors text-gray-300 dark:text-gray-400">
+                {t("nav.join")}
+              </Link>
+            </li>
+            <li>
               <Link href="/contact" className="text-sm hover:text-red-500 dark:hover:text-red-400 transition-colors text-gray-300 dark:text-gray-400">
                 {t("nav.contact")}
               </Link>

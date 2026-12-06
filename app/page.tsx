@@ -31,6 +31,9 @@ export default function HomePage() {
             <Button asChild size="lg" className="bg-red-600 dark:bg-red-700 hover:bg-red-700 dark:hover:bg-red-600 text-white">
               <Link href="/gallery">{t("home.hero.discoverGallery")}</Link>
             </Button>
+            <Button asChild size="lg" className="bg-white text-gray-900 hover:bg-gray-100">
+              <Link href="/inscription">{t("home.hero.joinClub")}</Link>
+            </Button>
             <Button asChild size="lg" className="bg-red-600 dark:bg-red-700 hover:bg-red-700 dark:hover:bg-red-600 text-white">
               <Link href="/contact">{t("home.hero.contactUs")}</Link>
             </Button>
