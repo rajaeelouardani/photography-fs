@@ -185,10 +185,6 @@ export const translations = {
           role: "Secrétaire général",
           bio: "Secrétaire général du Photography Club FSM, passionnée par les voyages et la prise de souvenirs. Elle capture des moments uniques et partage sa vision artistique avec le club.",
         },
-        akram: {
-          role: "Photographe",
-          bio: "Photographe talentueux avec un œil créatif pour capturer l'essence des moments. Spécialisé dans la photographie de portrait et d'événements, il apporte une perspective unique et artistique au club.",
-        },
         adam: {
           role: "Photographe et Vidéographe",
           bio: "Photographe et vidéographe passionné, spécialisé dans la capture d'images et de vidéos créatives. Il apporte une expertise technique et artistique au club, contribuant à la production de contenus visuels de qualité.",
@@ -1080,10 +1076,6 @@ export const translations = {
           role: "الكاتب العام للنادي",
           bio: "الكاتب العام لنادي التصوير الفوتوغرافي FSM، شغوفة بالسفر والتقاط الذكريات. تلتقط لحظات فريدة وتشارك رؤيتها الفنية مع النادي.",
         },
-        akram: {
-          role: "مصور",
-          bio: "مصور موهوب بعين إبداعية لالتقاط جوهر اللحظات. متخصص في تصوير البورتريه والفعاليات، يجلب منظورًا فريدًا وفنيًا للنادي.",
-        },
         adam: {
           role: "مصور ومصور فيديو",
           bio: "مصور ومصور فيديو شغوف، متخصص في التقاط الصور والفيديوهات الإبداعية. يجلب خبرة تقنية وفنية للنادي، ويساهم في إنتاج محتوى بصري عالي الجودة.",
@@ -1632,10 +1624,6 @@ export const translations = {
         aya: {
           role: "General Secretary",
           bio: "General Secretary of the Photography Club FSM, passionate about travel and capturing memories. She captures unique moments and shares her artistic vision with the club.",
-        },
-        akram: {
-          role: "Photographer",
-          bio: "Talented photographer with a creative eye for capturing the essence of moments. Specialized in portrait and event photography, he brings a unique and artistic perspective to the club.",
         },
         adam: {
           role: "Photographer and Videographer",

@@ -36,13 +36,6 @@ const teamMembers = [
     instagram: "https://www.instagram.com/ch_ayaa/",
   },
   {
-    id: 5,
-    name: "Akram Rihani",
-    key: "akram",
-    image: "/images/akram rihani.jpg",
-    instagram: "https://www.instagram.com/",
-  },
-  {
     id: 6,
     name: "Adam Jabal",
     key: "adam",
