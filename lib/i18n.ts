@@ -182,8 +182,8 @@ export const translations = {
           bio: "Ancien formateur spécialisé en techniques photographiques, il a accompagné les membres du club dans leur développement artistique lors de la période 2022-2023.",
         },
         aya: {
-          role: "Secrétaire général",
-          bio: "Secrétaire général du Photography Club FSM, passionnée par les voyages et la prise de souvenirs. Elle capture des moments uniques et partage sa vision artistique avec le club.",
+          role: "ex Secrétaire général",
+          bio: "Ancienne secrétaire générale du Photography Club FSM, passionnée par les voyages et la prise de souvenirs. Elle capture des moments uniques et partage sa vision artistique avec le club.",
         },
         adam: {
           role: "Photographe et Vidéographe",
@@ -1073,8 +1073,8 @@ export const translations = {
           bio: "مدرب سابق متخصص في التقنيات الفوتوغرافية، رافق أعضاء النادي في تطورهم الفني خلال الفترة 2022-2023.",
         },
         aya: {
-          role: "الكاتب العام للنادي",
-          bio: "الكاتب العام لنادي التصوير الفوتوغرافي FSM، شغوفة بالسفر والتقاط الذكريات. تلتقط لحظات فريدة وتشارك رؤيتها الفنية مع النادي.",
+          role: "الكاتبة العامة السابقة",
+          bio: "الكاتبة العامة السابقة لنادي التصوير الفوتوغرافي FSM، شغوفة بالسفر والتقاط الذكريات. تلتقط لحظات فريدة وتشارك رؤيتها الفنية مع النادي.",
         },
         adam: {
           role: "مصور ومصور فيديو",
@@ -1622,8 +1622,8 @@ export const translations = {
           bio: "Former trainer specialized in photographic techniques, he accompanied club members in their artistic development during the 2022-2023 period.",
         },
         aya: {
-          role: "General Secretary",
-          bio: "General Secretary of the Photography Club FSM, passionate about travel and capturing memories. She captures unique moments and shares her artistic vision with the club.",
+          role: "Former General Secretary",
+          bio: "Former General Secretary of the Photography Club FSM, passionate about travel and capturing memories. She captures unique moments and shares her artistic vision with the club.",
         },
         adam: {
           role: "Photographer and Videographer",
