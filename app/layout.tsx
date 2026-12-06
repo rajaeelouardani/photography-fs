@@ -15,7 +15,11 @@ export const metadata: Metadata = {
   title: "Photography Club FSM",
   description: "Site officiel du Photography Club de la Faculté des Sciences de Meknès",
   icons: {
-    icon: "/favicon.ico",
+    icon: [
+      { url: "/favicon.ico" },
+      { url: "/icon.png", type: "image/png", sizes: "64x64" },
+    ],
+    apple: "/apple-icon.png",
   },
   generator: "v0.dev",
 }
