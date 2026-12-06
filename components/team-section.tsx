@@ -97,6 +97,8 @@ export default function TeamSection() {
                   src={member.image || "/placeholder.svg"}
                   alt={member.name}
                   fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  quality={70}
                   className="object-cover object-top"
                 />
               ) : member.name === "Rajae Elouardani" ? (
@@ -105,6 +107,8 @@ export default function TeamSection() {
                   src={member.image || "/placeholder.svg"}
                   alt={member.name}
                   fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  quality={70}
                   className="object-cover object-center"
                 />
               ) : member.name === "Reda Sahli" ? (
@@ -113,6 +117,8 @@ export default function TeamSection() {
                   src={member.image || "/placeholder.svg"}
                   alt={member.name}
                   fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  quality={70}
                   className="object-cover object-center"
                 />
               ) : member.name === "Adam Hassain" ? (
@@ -120,6 +126,8 @@ export default function TeamSection() {
                   src={member.image || "/placeholder.svg"}
                   alt={member.name}
                   fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  quality={70}
                   className="object-cover object-top"
                 />
               ) : (
@@ -128,6 +136,8 @@ export default function TeamSection() {
                   src={member.image || "/placeholder.svg"}
                   alt={member.name}
                   fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  quality={70}
                   className="object-cover object-center"
                 />
               )}

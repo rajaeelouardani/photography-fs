@@ -44,23 +44,30 @@ export default function ImageSlider() {
 
   return (
     <div className="relative w-full h-full overflow-hidden">
-      {images.map((image, index) => (
-        <div
-          key={index}
-          className={cn(
-            "absolute inset-0 transition-opacity duration-1000",
-            index === currentIndex ? "opacity-100" : "opacity-0",
-          )}
-        >
-          <Image
-            src={image.src || "/placeholder.svg"}
-            alt={image.alt}
-            fill
-            priority={index === 0}
-            className="object-cover"
-          />
-        </div>
-      ))}
+      {images.map((image, index) => {
+        const isCurrent = index === currentIndex
+        const isNext = index === (currentIndex + 1) % images.length
+        if (!isCurrent && !isNext) return null
+        return (
+          <div
+            key={image.src}
+            className={cn(
+              "absolute inset-0 transition-opacity duration-1000",
+              isCurrent ? "opacity-100" : "opacity-0",
+            )}
+          >
+            <Image
+              src={image.src || "/placeholder.svg"}
+              alt={image.alt}
+              fill
+              priority={isCurrent}
+              sizes="100vw"
+              quality={70}
+              className="object-cover"
+            />
+          </div>
+        )
+      })}
 
       <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex gap-2">
         {images.map((_, index) => (

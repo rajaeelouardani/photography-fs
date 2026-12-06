@@ -110,6 +110,8 @@ export default function GalleryGrid({ categories }) {
               src={item.image || "/placeholder.svg"}
               alt="Photo de galerie"
               fill
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+              quality={65}
               className="object-cover transition-transform duration-300 group-hover:scale-105"
               style={{ objectPosition: item.position || "center" }}
             />
@@ -133,6 +135,8 @@ export default function GalleryGrid({ categories }) {
                 src={selectedImage.image || "/placeholder.svg"}
                 alt="Photo agrandie"
                 fill
+                sizes="100vw"
+                quality={75}
                 className="object-contain"
                 style={{ objectPosition: selectedImage.position || "center" }}
               />
