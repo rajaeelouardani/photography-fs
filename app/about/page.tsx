@@ -295,7 +295,7 @@ export default function AboutPage() {
       </div>
 
       {/* Team section */}
-      <div className="mt-16">
+      <div id="equipe" className="mt-16 scroll-mt-24">
         <h2 className="text-3xl font-bold mb-4 text-center text-gray-900 dark:text-gray-100">{t("about.ourTeam")}</h2>
         <p className="text-lg text-center max-w-3xl mx-auto mb-8 text-gray-700 dark:text-gray-300">
           {t("about.teamDescription")}

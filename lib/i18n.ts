@@ -11,6 +11,8 @@ export const translations = {
     nav: {
       home: "Accueil",
       about: "À propos",
+      whoWeAre: "Qui nous sommes",
+      ourTeam: "Notre équipe",
       gallery: "Galerie",
       videos: "Vidéos",
       competitions: "Compétitions",
@@ -579,6 +581,8 @@ export const translations = {
     nav: {
       home: "الرئيسية",
       about: "من نحن",
+      whoWeAre: "تعريف بالنادي",
+      ourTeam: "فريقنا",
       gallery: "المعرض",
       videos: "الفيديوهات",
       competitions: "المسابقات",
@@ -1151,6 +1155,8 @@ export const translations = {
     nav: {
       home: "Home",
       about: "About",
+      whoWeAre: "Who we are",
+      ourTeam: "Our team",
       gallery: "Gallery",
       videos: "Videos",
       competitions: "Competitions",

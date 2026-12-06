@@ -52,6 +52,13 @@ export default function Header() {
 
   // Effet pour s'assurer que la page commence toujours en haut lors de la navigation
   useEffect(() => {
+    const id = window.location.hash.slice(1)
+    if (id) {
+      window.setTimeout(() => {
+        document.getElementById(id)?.scrollIntoView({ behavior: "smooth" })
+      }, 80)
+      return
+    }
     scrollToTop()
   }, [pathname])
 
@@ -68,9 +75,21 @@ export default function Header() {
     { href: "/cours/montage-cadrage", label: t("nav.editingFraming") },
   ]
 
-  const handleLinkClick = () => {
-    scrollToTop()
+  const aboutLinks = [
+    { href: "/about", label: t("nav.whoWeAre") },
+    { href: "/about#equipe", label: t("nav.ourTeam") },
+  ]
+
+  const handleLinkClick = (href?: string) => {
     setMobileMenuOpen(false)
+    if (href?.includes("#")) {
+      const id = href.split("#")[1]
+      window.setTimeout(() => {
+        document.getElementById(id)?.scrollIntoView({ behavior: "smooth" })
+      }, 80)
+      return
+    }
+    scrollToTop()
   }
 
   return (
@@ -93,7 +112,8 @@ export default function Header() {
         <div className="hidden lg:flex lg:gap-x-8 lg:items-center">
           {navigation.map((item) => {
             const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href))
-            if (item.key === "courses") {
+            if (item.key === "about" || item.key === "courses") {
+              const links = item.key === "about" ? aboutLinks : courseLinks
               return (
                 <DropdownMenu key={item.href}>
                   <DropdownMenuTrigger
@@ -106,17 +126,17 @@ export default function Header() {
                     <ChevronDown className="h-4 w-4" />
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="start" className="w-56 bg-white dark:bg-gray-900 border-gray-200 dark:border-gray-700">
-                    {courseLinks.map((course) => (
-                      <DropdownMenuItem key={course.href} asChild>
+                    {links.map((link) => (
+                      <DropdownMenuItem key={link.href} asChild>
                         <Link
-                          href={course.href}
-                          onClick={scrollToTop}
+                          href={link.href}
+                          onClick={() => handleLinkClick(link.href)}
                           className={cn(
                             "cursor-pointer",
-                            pathname === course.href ? "text-red-600 dark:text-red-400" : "text-gray-900 dark:text-gray-100",
+                            pathname === link.href ? "text-red-600 dark:text-red-400" : "text-gray-900 dark:text-gray-100",
                           )}
                         >
-                          {course.label}
+                          {link.label}
                         </Link>
                       </DropdownMenuItem>
                     ))}
@@ -163,25 +183,26 @@ export default function Header() {
               <nav className="mt-8 flex flex-col space-y-2">
                 {navigation.map((item) => {
                   const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href))
-                  if (item.key === "courses") {
+                  if (item.key === "about" || item.key === "courses") {
+                    const links = item.key === "about" ? aboutLinks : courseLinks
                     return (
                       <div key={item.href} className="space-y-1">
                         <p className="px-4 pt-2 text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
                           {item.name}
                         </p>
-                        {courseLinks.map((course) => (
+                        {links.map((link) => (
                           <Link
-                            key={course.href}
-                            href={course.href}
-                            onClick={handleLinkClick}
+                            key={link.href}
+                            href={link.href}
+                            onClick={() => handleLinkClick(link.href)}
                             className={cn(
                               "block rounded-lg px-4 py-3 text-base font-semibold transition-colors",
-                              pathname === course.href
+                              pathname === link.href
                                 ? "bg-red-600 dark:bg-red-700 text-white"
                                 : "text-gray-900 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800",
                             )}
                           >
-                            {course.label}
+                            {link.label}
                           </Link>
                         ))}
                       </div>
