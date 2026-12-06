@@ -98,6 +98,15 @@ const partners = [
     website: "https://www.ensam-umi.ac.ma/inauguration-du-centre-demployabilite-francophone/",
     type: "Centre d'employabilité",
   },
+  {
+    id: 11,
+    name: "IT Blaan",
+    description:
+      "IT Blaan est l'agence digitale de Meknès qui a conçu ce site. Elle accompagne les entreprises et les organisations en web design, développement et communication digitale.",
+    logo: "/images/it-blaan-logo.png",
+    website: "https://www.itblaaan.com/fr",
+    type: "Agence digitale",
+  },
 ]
 
 export default function PartnersPage() {
@@ -115,7 +124,11 @@ export default function PartnersPage() {
           <Card key={partner.id} className="flex flex-col h-full bg-white dark:bg-gray-900 border-gray-200 dark:border-gray-700">
             <CardHeader className="pb-4">
               <div className="flex justify-center mb-4">
-                <div className="relative h-24 w-24 rounded-full overflow-hidden bg-muted dark:bg-gray-800">
+                <div
+                  className={`relative h-24 w-24 overflow-hidden rounded-full bg-muted dark:bg-gray-800 ${
+                    partner.name === "IT Blaan" ? "bg-black dark:bg-black" : ""
+                  }`}
+                >
                   <Image
                     src={partner.logo || "/placeholder.svg"}
                     alt={`Logo ${partner.name}`}

@@ -106,6 +106,7 @@ export const translations = {
       usefulLinks: "Liens utiles",
       contact: "Contact",
       rights: "Tous droits réservés par",
+      designedBy: "Conçu par",
     },
     contact: {
       title: "Contactez-nous",
@@ -676,6 +677,7 @@ export const translations = {
       usefulLinks: "روابط مفيدة",
       contact: "اتصل بنا",
       rights: "جميع الحقوق محفوظة بواسطة",
+      designedBy: "تصميم",
     },
     contact: {
       title: "اتصل بنا",
@@ -1250,6 +1252,7 @@ export const translations = {
       usefulLinks: "Useful links",
       contact: "Contact",
       rights: "All rights reserved by",
+      designedBy: "Designed by",
     },
     contact: {
       title: "Contact us",

@@ -143,6 +143,23 @@ export default function Footer() {
           </a>
           .
         </p>
+        <a
+          href="https://www.itblaaan.com/fr"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-5 flex flex-col items-center justify-center gap-2 text-sm text-gray-300 transition hover:text-white dark:text-gray-400 dark:hover:text-white"
+        >
+          <span>{t("footer.designedBy")}</span>
+          <span className="relative h-12 w-40 overflow-hidden rounded-lg bg-black">
+            <Image
+              src="/images/it-blaan-logo.png"
+              alt="IT Blaan"
+              fill
+              sizes="160px"
+              className="object-contain p-1"
+            />
+          </span>
+        </a>
       </div>
     </footer>
   )
