@@ -168,19 +168,20 @@ export default function Header() {
             <SheetTrigger asChild>
               <Button
                 variant="ghost"
-                className="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5"
+                size="icon"
+                className="text-gray-900 hover:bg-gray-100 dark:text-white dark:hover:bg-gray-800 [&_svg]:size-6"
               >
                 <span className="sr-only">{t("nav.openMainMenu")}</span>
-                <Menu className="h-6 w-6" aria-hidden="true" />
+                <Menu className="text-gray-900 dark:text-white" aria-hidden="true" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-[300px] sm:w-[400px] bg-white dark:bg-gray-900">
+            <SheetContent side="right" className="flex h-full w-[min(100vw,22rem)] flex-col overflow-y-auto bg-white p-4 text-gray-900 dark:bg-gray-900 dark:text-white sm:max-w-sm sm:p-6">
               <SheetHeader>
                 <SheetTitle className="text-left text-xl font-bold text-gray-900 dark:text-white">
                   {t("nav.menu")}
                 </SheetTitle>
               </SheetHeader>
-              <nav className="mt-8 flex flex-col space-y-2">
+              <nav className="mt-6 flex flex-col space-y-2 pb-8">
                 {navigation.map((item) => {
                   const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href))
                   if (item.key === "about" || item.key === "courses") {
