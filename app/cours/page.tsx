@@ -36,9 +36,9 @@ export default function CoursesPage() {
           <p className="text-gray-700 dark:text-gray-300 mb-8">{t("lessons.pathsSubtitle")}</p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
-              { href: "/cours/photographe", title: t("nav.bePhotographer"), image: "/images/portrait-3.jpeg", text: t("lessons.photographer.subtitle") },
-              { href: "/cours/videographe", title: t("nav.beVideographer"), image: "/images/event-group-photo.jpeg", text: t("lessons.videographer.subtitle") },
-              { href: "/cours/montage-cadrage", title: t("nav.editingFraming"), image: "/images/architecture-5.jpeg", text: t("lessons.editing.subtitle") },
+              { href: "/cours/photographe", title: t("nav.bePhotographer"), image: "/images/cours/cand-photographer.jpg", text: t("lessons.photographer.subtitle") },
+              { href: "/cours/videographe", title: t("nav.beVideographer"), image: "/images/cours/video-plan.jpg", text: t("lessons.videographer.subtitle") },
+              { href: "/cours/montage-cadrage", title: t("nav.editingFraming"), image: "/images/cours/video-edit.jpg", text: t("lessons.editing.subtitle") },
             ].map((course) => (
               <Link key={course.href} href={course.href} className="group block">
                 <Card className="overflow-hidden h-full bg-white dark:bg-gray-900 border-gray-200 dark:border-gray-700">

@@ -4,32 +4,32 @@ import CourseLesson from "@/components/course-lesson"
 
 const steps = [
   {
-    image: "/images/event-with-students.jpeg",
+    image: "/images/cours/video-plan.jpg",
     titleKey: "lessons.videographer.s1title",
     textKey: "lessons.videographer.s1text",
   },
   {
-    image: "/images/photo-workshop.jpeg",
+    image: "/images/cours/cand-gimbal.jpg",
     titleKey: "lessons.videographer.s2title",
     textKey: "lessons.videographer.s2text",
   },
   {
-    image: "/images/event-official-visit.jpeg",
+    image: "/images/cours/video-mic.jpg",
     titleKey: "lessons.videographer.s3title",
     textKey: "lessons.videographer.s3text",
   },
   {
-    image: "/images/street-3.jpeg",
+    image: "/images/cours/edit-place.jpg",
     titleKey: "lessons.videographer.s4title",
     textKey: "lessons.videographer.s4text",
   },
   {
-    image: "/images/event-group-photo.jpeg",
+    image: "/images/cours/video-shots.jpg",
     titleKey: "lessons.videographer.s5title",
     textKey: "lessons.videographer.s5text",
   },
   {
-    image: "/images/workshop-presentation.webp",
+    image: "/images/cours/video-edit.jpg",
     titleKey: "lessons.videographer.s6title",
     textKey: "lessons.videographer.s6text",
   },
@@ -40,7 +40,7 @@ export default function VideographerLessonPage() {
     <CourseLesson
       titleKey="lessons.videographer.title"
       subtitleKey="lessons.videographer.subtitle"
-      heroImage="/images/event-group-photo.jpeg"
+      heroImage="/images/cours/video-plan.jpg"
       steps={steps}
     />
   )
