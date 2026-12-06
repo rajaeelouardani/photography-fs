@@ -47,6 +47,11 @@ const partners = [
     logo: "/images/chess-club-fsm-logo.jpg",
     url: "https://www.chess.com/club/faculte-des-sciences-meknes",
   },
+  {
+    name: "Centre d'Employabilité Francophone – ENSAM Meknès",
+    logo: "/images/cef-ensam-meknes.png",
+    url: "https://www.ensam-umi.ac.ma/inauguration-du-centre-demployabilite-francophone/",
+  },
 ]
 
 export default function PartnerLogos() {

@@ -89,6 +89,15 @@ const partners = [
     website: "https://www.chess.com/club/faculte-des-sciences-meknes",
     type: "Club étudiant",
   },
+  {
+    id: 10,
+    name: "Centre d'Employabilité Francophone – ENSAM Meknès",
+    description:
+      "Le Centre d'Employabilité Francophone de l'ENSAM Meknès, rattaché à l'Université Moulay Ismail et au réseau des CEF de l'Agence universitaire de la Francophonie, accompagne les étudiants vers l'emploi et l'entrepreneuriat. Il propose du conseil, des formations aux compétences transversales et des certifications professionnelles.",
+    logo: "/images/cef-ensam-meknes.png",
+    website: "https://www.ensam-umi.ac.ma/inauguration-du-centre-demployabilite-francophone/",
+    type: "Centre d'employabilité",
+  },
 ]
 
 export default function PartnersPage() {
