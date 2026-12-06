@@ -80,6 +80,15 @@ const partners = [
     website: "https://riduge.online/",
     type: "Organisateur",
   },
+  {
+    id: 9,
+    name: "Chess Club FSM",
+    description:
+      "Le Chess Club de la Faculté des Sciences de Meknès, rattaché à l'Université Moulay Ismail, réunit les étudiants autour des échecs. Actif de 2023 à 2026, le club organise des tournois, des entraînements et des rencontres universitaires.",
+    logo: "/images/chess-club-fsm-logo.jpg",
+    website: "https://www.chess.com/club/faculte-des-sciences-meknes",
+    type: "Club étudiant",
+  },
 ]
 
 export default function PartnersPage() {

@@ -42,6 +42,11 @@ const partners = [
     logo: "/images/riduge-logo.png",
     url: "https://riduge.online/",
   },
+  {
+    name: "Chess Club FSM",
+    logo: "/images/chess-club-fsm-logo.jpg",
+    url: "https://www.chess.com/club/faculte-des-sciences-meknes",
+  },
 ]
 
 export default function PartnerLogos() {
