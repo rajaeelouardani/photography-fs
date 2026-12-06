@@ -6,6 +6,14 @@ import { cn } from "@/lib/utils"
 
 const images = [
   {
+    src: "/images/hero-cours-1.jpg",
+    alt: "Cours de photographie du Photography Club FSM pour débutants et intermédiaires",
+  },
+  {
+    src: "/images/hero-cours-2.jpg",
+    alt: "Séance du Photography Club FSM en salle de cours",
+  },
+  {
     src: "/images/award-ceremony.jpg",
     alt: "Cérémonie de remise de prix au Photography Club FSM",
   },
