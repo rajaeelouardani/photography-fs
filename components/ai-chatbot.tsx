@@ -33,11 +33,100 @@ export default function AIChatbot() {
   
   const getInitialMessage = () => {
     const messages: Record<string, string> = {
-      fr: "Bonjour! Je suis رؤيا (Roya), votre assistante IA spécialisée en photographie du Photography Club FSM. 📸\n\nJe peux vous aider avec:\n• Techniques photo (ISO, ouverture, vitesse)\n• Composition et cadrage\n• Éclairage et lumière\n• Réglages d'appareil\n• Conseils par style (portrait, paysage, macro...)\n• Post-traitement et retouche\n• Résolution de problèmes\n\n🎯 **Nouvelles fonctionnalités:**\n• Créer des listes de prises de vue pour vos séances\n• Générer du contenu publicitaire pour vos services\n\n💡 **Exemples:**\n• \"Crée une liste de prises de vue pour un portrait en extérieur\"\n• \"Écris un texte publicitaire pour Instagram\"\n\nPosez-moi n'importe quelle question sur la photographie!",
-      en: "Hello! I'm رؤيا (Roya), your AI assistant specialized in photography from Photography Club FSM. 📸\n\nI can help you with:\n• Photography techniques (ISO, aperture, shutter speed)\n• Composition and framing\n• Lighting and illumination\n• Camera settings\n• Style advice (portrait, landscape, macro...)\n• Post-processing and editing\n• Problem solving\n\n🎯 **New features:**\n• Create shot lists for your sessions\n• Generate advertising content for your services\n\n💡 **Examples:**\n• \"Create a shot list for an outdoor portrait\"\n• \"Write an Instagram ad copy\"\n\nAsk me any question about photography!",
-      ar: "مرحباً! أنا رؤيا (Roya)، مساعدتك الذكية المتخصصة في التصوير الفوتوغرافي من نادي التصوير FSM. 📸\n\nيمكنني مساعدتك في:\n• تقنيات التصوير (ISO، الفتحة، سرعة الغالق)\n• التكوين والإطار\n• الإضاءة\n• إعدادات الكاميرا\n• نصائح حسب النمط (بورتريه، منظر طبيعي، ماكرو...)\n• المعالجة والتحرير\n• حل المشاكل\n\n🎯 **ميزات جديدة:**\n• إنشاء قوائم اللقطات لجلساتك\n• إنشاء محتوى إعلاني لخدماتك\n\n💡 **أمثلة:**\n• \"أنشئ قائمة لقطات لصورة بورتريه في الهواء الطلق\"\n• \"اكتب نص إعلاني لإنستغرام\"\n\nاطرح علي أي سؤال حول التصوير الفوتوغرافي!"
+      fr: "Bonjour ! Je suis رؤيا (Roya), l’assistante du Photography Club FSM. Choisissez un sujet, ou posez votre question.",
+      en: "Hello! I'm رؤيا (Roya), the Photography Club FSM assistant. Choose a topic, or ask your question.",
+      ar: "مرحباً! أنا رؤيا (Roya)، مساعدة نادي التصوير FSM. اختَر موضوعاً، أو اطرح سؤالك.",
     }
     return messages[chatLanguage] || messages.fr
+  }
+
+  const choices: Record<string, { label: string; answer: string }[]> = {
+    fr: [
+      {
+        label: "Rejoindre le club",
+        answer: "Pour demander votre intégration, ouvrez la page **Inscription** : /inscription\n\nLe formulaire demande :\n• Nom et prénom\n• Filière\n• Email académique\n• Numéro Massar\n\nIl ouvre WhatsApp vers le **0652226366** avec votre demande prête à envoyer.",
+      },
+      {
+        label: "Cours photo",
+        answer: "Le parcours **Être photographe** est sur /cours/photographe.\n\nSix étapes :\n1. Comprendre l’appareil\n2. Régler l’exposition\n3. Lire la lumière\n4. Cadrer avec une intention\n5. Photographier souvent\n6. Choisir et montrer\n\nLes autres cours sont dans le menu **Cours**.",
+      },
+      {
+        label: "Cours vidéo",
+        answer: "Le parcours **Être vidéographe** est sur /cours/videographe.\n\nSix étapes :\n1. Écrire ce que l’on va voir\n2. Stabiliser chaque plan\n3. Soigner la lumière et le son\n4. Cadrer le mouvement\n5. Tourner une séquence\n6. Monter le récit",
+      },
+      {
+        label: "Montage et cadrage",
+        answer: "La page **Montage et cadrage** est sur /cours/montage-cadrage.\n\nElle explique :\n• Placer le sujet\n• Choisir la hauteur et la distance\n• Serrer ou ouvrir le cadre\n• Couper au bon moment\n• Relier les plans par un détail\n• Finir une séquence lisible",
+      },
+      {
+        label: "Karting",
+        answer: "Le **15 novembre 2026**, RIDUGE et VGK Village ont organisé la 3e compétition de karting universitaire à Mansouria.\n\nLe club a photographié la piste, les pilotes et la remise des trophées. Les images sont sur la page d’accueil, et la photothèque complète est sur https://riduge.online/karting#phototheque",
+      },
+      {
+        label: "Contact",
+        answer: "Vous pouvez écrire au club :\n• Email : photographyfsm.pro@gmail.com\n• Téléphone / WhatsApp : 0652226366\n• Instagram : @photographyfsm.pro\n\nLa page **Contact** est sur /contact.",
+      },
+    ],
+    en: [
+      {
+        label: "Join the club",
+        answer: "To request membership, open **Join** : /inscription\n\nThe form asks for:\n• Last name and first name\n• Field of study\n• Academic email\n• Massar number\n\nIt opens WhatsApp to **0652226366** with your request ready to send.",
+      },
+      {
+        label: "Photo course",
+        answer: "The **Be a photographer** path is at /cours/photographe.\n\nSix steps:\n1. Understand the camera\n2. Set the exposure\n3. Read the light\n4. Frame with intent\n5. Photograph often\n6. Choose and show\n\nThe other courses are in the **Courses** menu.",
+      },
+      {
+        label: "Video course",
+        answer: "The **Be a videographer** path is at /cours/videographe.\n\nSix steps:\n1. Write what we will see\n2. Stabilize every shot\n3. Take care of light and sound\n4. Frame the movement\n5. Shoot a sequence\n6. Edit the story",
+      },
+      {
+        label: "Editing and framing",
+        answer: "The **Editing and framing** page is at /cours/montage-cadrage.\n\nIt explains:\n• Placing the subject\n• Choosing height and distance\n• Tightening or opening the frame\n• Cutting at the right moment\n• Linking shots with a detail\n• Finishing a readable sequence",
+      },
+      {
+        label: "Karting",
+        answer: "On **15 November 2026**, RIDUGE and VGK Village organized the 3rd university karting competition in Mansouria.\n\nThe club photographed the track, the drivers and the trophy ceremony. The pictures are on the home page, and the full library is at https://riduge.online/karting#phototheque",
+      },
+      {
+        label: "Contact",
+        answer: "You can reach the club:\n• Email: photographyfsm.pro@gmail.com\n• Phone / WhatsApp: 0652226366\n• Instagram: @photographyfsm.pro\n\nThe **Contact** page is at /contact.",
+      },
+    ],
+    ar: [
+      {
+        label: "الانضمام للنادي",
+        answer: "لطلب الانضمام، افتح صفحة **التسجيل** : /inscription\n\nيطلب النموذج:\n• الاسم العائلي والشخصي\n• الشعبة\n• البريد الأكاديمي\n• رقم مسار\n\nيفتح واتساب نحو **0652226366** والطلب جاهز للإرسال.",
+      },
+      {
+        label: "درس التصوير",
+        answer: "مسار **كن مصوراً** موجود في /cours/photographe.\n\nست خطوات:\n1. فهم الكاميرا\n2. ضبط التعريض\n3. قراءة الضوء\n4. التأطير بقصد\n5. التصوير كثيراً\n6. الاختيار والعرض\n\nبقية الدروس في قائمة **الدروس**.",
+      },
+      {
+        label: "درس الفيديو",
+        answer: "مسار **كن مصور فيديو** موجود في /cours/videographe.\n\nست خطوات:\n1. كتابة ما سنراه\n2. تثبيت كل لقطة\n3. العناية بالضوء والصوت\n4. تأطير الحركة\n5. تصوير متتالية\n6. مونتاج الحكاية",
+      },
+      {
+        label: "المونتاج والتأطير",
+        answer: "صفحة **المونتاج والتأطير** موجودة في /cours/montage-cadrage.\n\nتشرح:\n• وضع الموضوع\n• اختيار الارتفاع والمسافة\n• تضييق الإطار أو فتحه\n• القطع في الوقت المناسب\n• ربط اللقطات بتفصيل\n• إنهاء مقطع واضح",
+      },
+      {
+        label: "الكارتينغ",
+        answer: "في **15 نوفمبر 2026**، نظمت RIDUGE و VGK Village المسابقة الثالثة للكارتينغ الجامعي بالمنصورية.\n\nصوّر النادي الحلبة والسائقين وتوزيع الكؤوس. الصور في الصفحة الرئيسية، والمكتبة الكاملة على https://riduge.online/karting#phototheque",
+      },
+      {
+        label: "اتصل بنا",
+        answer: "يمكنكم التواصل مع النادي:\n• البريد: photographyfsm.pro@gmail.com\n• الهاتف / واتساب: 0652226366\n• إنستغرام: @photographyfsm.pro\n\nصفحة **اتصل بنا** على /contact.",
+      },
+    ],
+  }
+
+  const handleChoice = (label: string, answer: string) => {
+    setMessages((prev) => [
+      ...prev,
+      { role: "user", content: label },
+      { role: "assistant", content: answer, source: "faq" },
+    ])
   }
   
   const [messages, setMessages] = useState<Message[]>([
@@ -357,6 +446,19 @@ export default function AIChatbot() {
             
             {/* Input Area */}
             <div className="border-t border-gray-200 dark:border-gray-700 p-2.5 bg-white dark:bg-gray-900">
+              <div className="flex flex-wrap gap-1.5 mb-2">
+                {(choices[chatLanguage] || choices.fr).map((choice) => (
+                  <button
+                    key={choice.label}
+                    type="button"
+                    onClick={() => handleChoice(choice.label, choice.answer)}
+                    disabled={isLoading}
+                    className="rounded-full border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-950 px-2.5 py-1 text-[11px] font-medium text-red-700 dark:text-red-300 hover:bg-red-600 hover:text-white dark:hover:bg-red-700 disabled:opacity-50"
+                  >
+                    {choice.label}
+                  </button>
+                ))}
+              </div>
               <div className="flex gap-1.5">
                 <Input
                   value={input}
