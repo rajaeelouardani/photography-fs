@@ -59,10 +59,6 @@ export default function AIChatbot() {
         answer: "La page **Montage et cadrage** est sur /cours/montage-cadrage.\n\nElle explique :\n• Placer le sujet\n• Choisir la hauteur et la distance\n• Serrer ou ouvrir le cadre\n• Couper au bon moment\n• Relier les plans par un détail\n• Finir une séquence lisible",
       },
       {
-        label: "Karting",
-        answer: "Le **15 novembre 2026**, RIDUGE et VGK Village ont organisé la 3e compétition de karting universitaire à Mansouria.\n\nLe club a photographié la piste, les pilotes et la remise des trophées. Les images sont sur la page d’accueil, et la photothèque complète est sur https://riduge.online/karting#phototheque",
-      },
-      {
         label: "Contact",
         answer: "Vous pouvez écrire au club :\n• Email : photographyfsm.pro@gmail.com\n• Téléphone / WhatsApp : 0652226366\n• Instagram : @photographyfsm.pro\n\nLa page **Contact** est sur /contact.",
       },
@@ -85,10 +81,6 @@ export default function AIChatbot() {
         answer: "The **Editing and framing** page is at /cours/montage-cadrage.\n\nIt explains:\n• Placing the subject\n• Choosing height and distance\n• Tightening or opening the frame\n• Cutting at the right moment\n• Linking shots with a detail\n• Finishing a readable sequence",
       },
       {
-        label: "Karting",
-        answer: "On **15 November 2026**, RIDUGE and VGK Village organized the 3rd university karting competition in Mansouria.\n\nThe club photographed the track, the drivers and the trophy ceremony. The pictures are on the home page, and the full library is at https://riduge.online/karting#phototheque",
-      },
-      {
         label: "Contact",
         answer: "You can reach the club:\n• Email: photographyfsm.pro@gmail.com\n• Phone / WhatsApp: 0652226366\n• Instagram: @photographyfsm.pro\n\nThe **Contact** page is at /contact.",
       },
@@ -109,10 +101,6 @@ export default function AIChatbot() {
       {
         label: "المونتاج والتأطير",
         answer: "صفحة **المونتاج والتأطير** موجودة في /cours/montage-cadrage.\n\nتشرح:\n• وضع الموضوع\n• اختيار الارتفاع والمسافة\n• تضييق الإطار أو فتحه\n• القطع في الوقت المناسب\n• ربط اللقطات بتفصيل\n• إنهاء مقطع واضح",
-      },
-      {
-        label: "الكارتينغ",
-        answer: "في **15 نوفمبر 2026**، نظمت RIDUGE و VGK Village المسابقة الثالثة للكارتينغ الجامعي بالمنصورية.\n\nصوّر النادي الحلبة والسائقين وتوزيع الكؤوس. الصور في الصفحة الرئيسية، والمكتبة الكاملة على https://riduge.online/karting#phototheque",
       },
       {
         label: "اتصل بنا",
