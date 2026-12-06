@@ -3,8 +3,14 @@
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { Menu, X } from "lucide-react"
+import { ChevronDown, Menu } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 import {
   Sheet,
   SheetContent,
@@ -52,7 +58,15 @@ export default function Header() {
   const navigation = navigationKeys.map((item) => ({
     name: t(`nav.${item.key}`),
     href: item.href,
+    key: item.key,
   }))
+
+  const courseLinks = [
+    { href: "/cours", label: t("nav.courseOverview") },
+    { href: "/cours/photographe", label: t("nav.bePhotographer") },
+    { href: "/cours/videographe", label: t("nav.beVideographer") },
+    { href: "/cours/montage-cadrage", label: t("nav.editingFraming") },
+  ]
 
   const handleLinkClick = () => {
     scrollToTop()
@@ -79,6 +93,37 @@ export default function Header() {
         <div className="hidden lg:flex lg:gap-x-8 lg:items-center">
           {navigation.map((item) => {
             const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href))
+            if (item.key === "courses") {
+              return (
+                <DropdownMenu key={item.href}>
+                  <DropdownMenuTrigger
+                    className={cn(
+                      "inline-flex items-center gap-1 text-sm font-semibold leading-6 transition-colors outline-none",
+                      isActive ? "text-red-600 dark:text-red-400" : "hover:text-red-600 dark:hover:text-red-400 text-gray-900 dark:text-gray-100",
+                    )}
+                  >
+                    {item.name}
+                    <ChevronDown className="h-4 w-4" />
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="start" className="w-56 bg-white dark:bg-gray-900 border-gray-200 dark:border-gray-700">
+                    {courseLinks.map((course) => (
+                      <DropdownMenuItem key={course.href} asChild>
+                        <Link
+                          href={course.href}
+                          onClick={scrollToTop}
+                          className={cn(
+                            "cursor-pointer",
+                            pathname === course.href ? "text-red-600 dark:text-red-400" : "text-gray-900 dark:text-gray-100",
+                          )}
+                        >
+                          {course.label}
+                        </Link>
+                      </DropdownMenuItem>
+                    ))}
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              )
+            }
             return (
               <Link
                 key={item.href}
@@ -118,6 +163,30 @@ export default function Header() {
               <nav className="mt-8 flex flex-col space-y-2">
                 {navigation.map((item) => {
                   const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href))
+                  if (item.key === "courses") {
+                    return (
+                      <div key={item.href} className="space-y-1">
+                        <p className="px-4 pt-2 text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
+                          {item.name}
+                        </p>
+                        {courseLinks.map((course) => (
+                          <Link
+                            key={course.href}
+                            href={course.href}
+                            onClick={handleLinkClick}
+                            className={cn(
+                              "block rounded-lg px-4 py-3 text-base font-semibold transition-colors",
+                              pathname === course.href
+                                ? "bg-red-600 dark:bg-red-700 text-white"
+                                : "text-gray-900 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800",
+                            )}
+                          >
+                            {course.label}
+                          </Link>
+                        ))}
+                      </div>
+                    )
+                  }
                   return (
                     <Link
                       key={item.href}

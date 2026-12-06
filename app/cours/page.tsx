@@ -28,6 +28,33 @@ export default function CoursesPage() {
 
       {/* Main Content */}
       <div className="container mx-auto px-4 py-12">
+        <div className="max-w-6xl mx-auto mb-16">
+          <div className="flex items-center gap-2 mb-3">
+            <div className="h-1 w-10 bg-primary rounded-full"></div>
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white">{t("lessons.pathsTitle")}</h2>
+          </div>
+          <p className="text-gray-700 dark:text-gray-300 mb-8">{t("lessons.pathsSubtitle")}</p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              { href: "/cours/photographe", title: t("nav.bePhotographer"), image: "/images/portrait-3.jpeg", text: t("lessons.photographer.subtitle") },
+              { href: "/cours/videographe", title: t("nav.beVideographer"), image: "/images/event-group-photo.jpeg", text: t("lessons.videographer.subtitle") },
+              { href: "/cours/montage-cadrage", title: t("nav.editingFraming"), image: "/images/architecture-5.jpeg", text: t("lessons.editing.subtitle") },
+            ].map((course) => (
+              <Link key={course.href} href={course.href} className="group block">
+                <Card className="overflow-hidden h-full bg-white dark:bg-gray-900 border-gray-200 dark:border-gray-700">
+                  <div className="relative h-52 w-full">
+                    <Image src={course.image} alt={course.title} fill className="object-cover transition-transform duration-300 group-hover:scale-105" />
+                  </div>
+                  <CardContent className="p-5">
+                    <h3 className="text-xl font-bold mb-2 text-gray-900 dark:text-white group-hover:text-red-600 dark:group-hover:text-red-400">{course.title}</h3>
+                    <p className="text-sm text-gray-700 dark:text-gray-300">{course.text}</p>
+                  </CardContent>
+                </Card>
+              </Link>
+            ))}
+          </div>
+        </div>
+
         {/* Featured Course */}
         <div className="max-w-6xl mx-auto">
           <div className="flex items-center gap-2 mb-8">
