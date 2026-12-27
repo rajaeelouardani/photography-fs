@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react"
 import dynamic from "next/dynamic"
 import Image from "next/image"
 import Link from "next/link"
+import Scramble from "@/components/scramble"
 import { cn } from "@/lib/utils"
 import { beats, photoZ, tunnelZ } from "@/lib/lens-path"
 import { photos, type PhotoCategory } from "@/lib/photos"
@@ -65,9 +66,9 @@ export default function LensJourney() {
   return (
     <section
       ref={section}
-      className={cn("relative bg-gray-100", enabled === false ? "h-[calc(100svh-7rem)] min-h-[600px]" : "h-[260vh]")}
+      className={cn("relative bg-gray-100 dark:bg-black", enabled === false ? "h-[calc(100svh-7rem)] min-h-[600px]" : "h-[260vh]")}
     >
-      <div className="sticky top-0 h-[100svh] max-h-full overflow-hidden bg-[radial-gradient(circle_at_68%_42%,#ffffff_0%,#f1f1f2_45%,#cfcfd2_100%)] text-black">
+      <div className="sticky top-0 h-[100svh] max-h-full overflow-hidden bg-[radial-gradient(circle_at_68%_42%,#ffffff_0%,#f1f1f2_45%,#cfcfd2_100%)] text-black dark:bg-[radial-gradient(circle_at_68%_46%,#77777b_0%,#2b2b2e_42%,#0a0a0b_100%)] dark:text-white">
         {enabled === false && (
           <Image
             src="/images/reflex-club.webp"
@@ -95,17 +96,17 @@ export default function LensJourney() {
             <h1 className="font-display text-[clamp(2.6rem,6.4vw,5.4rem)] font-extrabold leading-[0.95] tracking-tight">
               Photography Club FSM
             </h1>
-            <p className="mt-5 max-w-md text-lg leading-relaxed text-gray-800 md:text-xl">{t("home.hero.tagline")}</p>
+            <p className="mt-5 max-w-md text-lg leading-relaxed text-gray-800 dark:text-gray-200 md:text-xl"><Scramble text={t("home.hero.tagline")} /></p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
                 href="/inscription"
-                className="inline-flex min-h-12 items-center rounded-full bg-black px-7 font-semibold text-white transition hover:bg-gray-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
+                className="inline-flex min-h-12 items-center rounded-full bg-black px-7 font-semibold text-white transition hover:bg-gray-800 dark:bg-white dark:text-black dark:hover:bg-gray-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
               >
                 {t("home.hero.joinClub")}
               </Link>
               <Link
                 href="/gallery"
-                className="inline-flex min-h-12 items-center rounded-full border border-black px-7 font-semibold text-black transition hover:bg-black hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
+                className="inline-flex min-h-12 items-center rounded-full border border-black px-7 font-semibold text-black transition hover:bg-black hover:text-white dark:border-white dark:text-white dark:hover:bg-white dark:hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
               >
                 {t("home.hero.discoverGallery")}
               </Link>

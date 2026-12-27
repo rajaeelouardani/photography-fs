@@ -58,7 +58,7 @@ export default function CameraModel() {
 
   return (
     <div ref={box} className="grid bg-gray-100 text-white lg:grid-cols-[minmax(0,1fr)_22rem]">
-      <div className="relative h-[62svh] min-h-[400px] bg-[radial-gradient(circle_at_50%_42%,#ffffff_0%,#f1f1f2_45%,#cfcfd2_100%)] lg:h-[min(78svh,760px)]">
+      <div className="relative h-[62svh] min-h-[400px] bg-[radial-gradient(circle_at_50%_42%,#ffffff_0%,#f1f1f2_45%,#cfcfd2_100%)] dark:bg-[radial-gradient(circle_at_50%_46%,#77777b_0%,#2b2b2e_45%,#0a0a0b_100%)] lg:h-[min(78svh,760px)]">
         {can3D && (
           <Canvas dpr={[1, 1.75]} frameloop={running ? "always" : "never"} camera={{ fov: 35, position: [-4.6, 2.2, 7.4] }} style={{ touchAction: "pan-y" }}>
             <StudioLight />

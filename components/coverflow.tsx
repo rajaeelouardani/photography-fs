@@ -7,7 +7,7 @@ import { useLanguage } from "@/contexts/language-context"
 
 /** Défilement horizontal natif dont les photos pivotent en perspective. */
 export default function Coverflow({ sources, alt }: { sources: string[]; alt: string }) {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   const track = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -43,7 +43,7 @@ export default function Coverflow({ sources, alt }: { sources: string[]; alt: st
       node.removeEventListener("scroll", queue)
       window.removeEventListener("resize", queue)
     }
-  }, [])
+  }, [language])
 
   const move = (direction: 1 | -1) => {
     const node = track.current

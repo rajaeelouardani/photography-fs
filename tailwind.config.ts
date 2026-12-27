@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss"
+import colors from "tailwindcss/colors"
 
 const config = {
   darkMode: ["class"],
@@ -24,6 +25,8 @@ const config = {
         display: ["var(--font-archivo)", "var(--font-alexandria)", "system-ui", "sans-serif"],
       },
       colors: {
+        // Gris neutres : le site est en noir et blanc, sans reflet bleu.
+        gray: colors.neutral,
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

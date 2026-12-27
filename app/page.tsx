@@ -8,6 +8,7 @@ import LensJourney from "@/components/lens-journey"
 import MapSection from "@/components/map-section"
 import PartnerLogos from "@/components/partner-logos"
 import Reveal from "@/components/reveal"
+import Scramble from "@/components/scramble"
 import Tilt from "@/components/tilt"
 import { useLanguage } from "@/contexts/language-context"
 
@@ -42,7 +43,7 @@ export default function HomePage() {
 
       <section id="about" className="scroll-mt-16 px-5 py-14 md:px-8 md:py-20">
         <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-[1fr_1.15fr] md:gap-16">
-          <h2 className={heading}>{t("home.about.title")}</h2>
+          <h2 className={heading}><Scramble text={t("home.about.title")} /></h2>
           <div className="space-y-6 text-lg leading-relaxed text-gray-700 dark:text-gray-300">
             <p>{t("home.about.description1")}</p>
             <Link href="/about" className={`${button} bg-black text-white hover:bg-gray-800 dark:bg-white dark:text-black dark:hover:bg-gray-200`}>
@@ -55,7 +56,7 @@ export default function HomePage() {
       <section className="overflow-hidden bg-black py-14 text-white md:py-20">
         <div className="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-[1fr_1.15fr] md:gap-16 md:px-8">
           <div>
-            <h2 className={heading}>{t("home.karting.title")}</h2>
+            <h2 className={heading}><Scramble text={t("home.karting.title")} /></h2>
             <p className="mt-4 text-lg font-semibold text-red-400">{t("home.karting.date")}</p>
           </div>
           <div className="text-lg leading-relaxed text-gray-300">
@@ -77,7 +78,7 @@ export default function HomePage() {
 
       <section className="px-5 py-14 md:px-8 md:py-20">
         <div className="mx-auto max-w-7xl">
-          <h2 className={heading}>{t("home.news.title")}</h2>
+          <h2 className={heading}><Scramble text={t("home.news.title")} /></h2>
           <div className="mt-8 grid gap-8 md:grid-cols-3">
             {news.map((item) => (
               <article key={item.key} className="grid grid-cols-[7.5rem_1fr] items-start gap-4 md:block">
@@ -116,7 +117,7 @@ export default function HomePage() {
               </div>
             </div>
             <div>
-              <h2 className={heading}>{t("home.upcoming.eventTitle")}</h2>
+              <h2 className={heading}><Scramble text={t("home.upcoming.eventTitle")} /></h2>
               <p className="mt-5 text-lg font-semibold">
                 {t("home.upcoming.badge")} · {t("home.upcoming.date")} · {t("home.upcoming.time")} · {t("home.upcoming.place")}
               </p>
@@ -139,7 +140,7 @@ export default function HomePage() {
       <section className="px-5 py-14 md:px-8 md:py-20">
         <div className="mx-auto max-w-7xl">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-6">
-            <h2 className={heading}>{t("home.partners.title")}</h2>
+            <h2 className={heading}><Scramble text={t("home.partners.title")} /></h2>
             <Link href="/partners" className={`${button} border border-current hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black`}>
               {t("home.partners.seeAll")}
             </Link>
@@ -151,7 +152,7 @@ export default function HomePage() {
       <section className="grid bg-gray-100 dark:bg-gray-900 lg:grid-cols-2">
         <div className="px-5 py-14 md:px-8 md:py-20 lg:ps-[max(2rem,calc((100vw-80rem)/2+2rem))]">
           <Reveal>
-            <h2 className={heading}>{t("home.location.title")}</h2>
+            <h2 className={heading}><Scramble text={t("home.location.title")} /></h2>
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-gray-700 dark:text-gray-300">{t("home.location.description")}</p>
             <p className="mt-8 flex items-center gap-3 text-lg">
               <MapPin className="h-5 w-5 shrink-0 text-gray-500" />

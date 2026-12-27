@@ -9,6 +9,8 @@ export const languages: { code: Language; name: string; flag: string }[] = [
 export const translations = {
   fr: {
     nav: {
+      toggleTheme: "Changer de thème",
+      changeLanguage: "Changer de langue",
       home: "Accueil",
       about: "À propos",
       whoWeAre: "Qui nous sommes",
@@ -605,6 +607,8 @@ export const translations = {
   },
   ar: {
     nav: {
+      toggleTheme: "تغيير المظهر",
+      changeLanguage: "تغيير اللغة",
       home: "الرئيسية",
       about: "من نحن",
       whoWeAre: "تعريف بالنادي",
@@ -1205,6 +1209,8 @@ export const translations = {
   },
   en: {
     nav: {
+      toggleTheme: "Change theme",
+      changeLanguage: "Change language",
       home: "Home",
       about: "About",
       whoWeAre: "Who we are",

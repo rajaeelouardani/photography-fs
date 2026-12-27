@@ -18,6 +18,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
+import Scramble from "@/components/scramble"
 import { cn } from "@/lib/utils"
 import { usePathname } from "next/navigation"
 import { ModeToggle } from "@/components/mode-toggle"
@@ -122,7 +123,7 @@ export default function Header() {
                       isActive ? "text-red-600 dark:text-red-400" : "hover:text-red-600 dark:hover:text-red-400 text-gray-900 dark:text-gray-100",
                     )}
                   >
-                    {item.name}
+                    <Scramble text={item.name} />
                     <ChevronDown className="h-4 w-4" />
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="start" className="w-56 bg-white dark:bg-gray-900 border-gray-200 dark:border-gray-700">
@@ -154,7 +155,7 @@ export default function Header() {
                 )}
                 onClick={scrollToTop}
               >
-                {item.name}
+                <Scramble text={item.name} />
               </Link>
             )
           })}
@@ -213,7 +214,7 @@ export default function Header() {
                     <Link
                       key={item.href}
                       href={item.href}
-                      onClick={handleLinkClick}
+                      onClick={() => handleLinkClick(item.href)}
                       className={cn(
                         "block rounded-lg px-4 py-3 text-base font-semibold transition-colors",
                         isActive

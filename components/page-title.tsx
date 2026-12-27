@@ -1,3 +1,5 @@
+import Scramble from "@/components/scramble"
+
 /** Bandeau noir des pages intérieures, avec le diaphragme du logo en relief. */
 export default function PageTitle({ title, subtitle }: { title: string; subtitle?: string }) {
   // Six lames identiques : l'hexagone central et les arêtes prolongées jusqu'au bord.
@@ -15,8 +17,8 @@ export default function PageTitle({ title, subtitle }: { title: string; subtitle
   return (
     <div className="relative isolate overflow-hidden bg-black text-white">
       <div className="mx-auto max-w-7xl px-4 py-14 md:px-8 md:py-24">
-        <h1 className="font-display max-w-4xl text-4xl font-extrabold leading-[1.02] tracking-tight md:text-6xl">{title}</h1>
-        {subtitle && <p className="mt-5 max-w-2xl text-lg leading-relaxed md:max-w-xl md:text-xl">{subtitle}</p>}
+        <h1 className="font-display max-w-4xl text-4xl font-extrabold leading-[1.02] tracking-tight md:text-6xl"><Scramble text={title} /></h1>
+        {subtitle && <p className="mt-5 max-w-2xl text-lg leading-relaxed md:max-w-xl md:text-xl"><Scramble text={subtitle} /></p>}
       </div>
       <div aria-hidden="true" className="absolute -bottom-24 -end-20 -z-10 h-72 w-72 opacity-60 [perspective:900px] md:-end-6 md:bottom-auto md:top-1/2 md:h-[34rem] md:w-[34rem] md:-translate-y-1/2 md:opacity-100">
         <svg viewBox="-102 -102 204 204" className="iris-spin h-full w-full">
