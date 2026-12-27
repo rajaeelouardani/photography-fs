@@ -7,17 +7,15 @@ import MapSection from "@/components/map-section"
 import { Card, CardContent } from "@/components/ui/card"
 import { Instagram, Linkedin, Mail, Phone, Youtube } from "lucide-react"
 import { useLanguage } from "@/contexts/language-context"
+import PageTitle from "@/components/page-title"
 
 export default function ContactPage() {
   const { t } = useLanguage()
 
   return (
     <div className="min-h-screen bg-white dark:bg-gray-900">
+      <PageTitle title={t("contact.title")} subtitle={t("contact.subtitle")} />
       <div className="container mx-auto py-12 px-4">
-      <h1 className="text-4xl font-bold mb-8 text-center text-gray-900 dark:text-white">{t("contact.title")}</h1>
-      <p className="text-lg text-center max-w-3xl mx-auto mb-6 text-gray-700 dark:text-gray-300">
-        {t("contact.subtitle")}
-      </p>
       <div className="flex justify-center mb-12">
         <Button asChild className="bg-red-600 dark:bg-red-700 hover:bg-red-700 dark:hover:bg-red-600 text-white">
           <Link href="/inscription">{t("home.hero.joinClub")}</Link>

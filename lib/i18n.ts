@@ -44,6 +44,12 @@ export const translations = {
         contactUs: "Nous contacter",
         joinClub: "Rejoindre le club",
       },
+      journey: {
+        hint: "Faites défiler pour entrer dans l'objectif",
+        skip: "Passer",
+        previousPhoto: "Photo précédente",
+        nextPhoto: "Photo suivante",
+      },
       about: {
         title: "À propos du club",
         description1: "Le Photography Club de la Faculté des Sciences de Meknès est un espace dédié aux passionnés de photographie et de vidéographie. Notre mission est de promouvoir l'art visuel, développer les compétences techniques et créatives des étudiants, et documenter les moments importants de la vie universitaire.",
@@ -73,6 +79,8 @@ export const translations = {
       },
       upcoming: {
         title: "Événements à venir",
+        pastBadge: "Séance passée",
+        pastTitle: "La première séance",
         badge: "Bientôt",
         eventTitle: "Première séance",
         date: "Mardi 8 décembre 2026",
@@ -259,6 +267,21 @@ export const translations = {
     gallery: {
       title: "Notre galerie",
       subtitle: "Explorez nos collections photographiques",
+      room: "Salle 3D",
+      grid: "Grille",
+      dragHint: "Faites glisser pour tourner dans la salle, touchez une photo pour l'agrandir.",
+      turnLeft: "Tourner à gauche",
+      turnRight: "Tourner à droite",
+      close: "Fermer",
+      categories: {
+        portrait: "Portraits",
+        landscape: "Paysages",
+        street: "Street",
+        architecture: "Architecture",
+        macro: "Macro",
+        sessions: "Séances du club",
+        events: "Événements",
+      },
     },
     courses: {
       title: "Cours et Ressources",
@@ -350,6 +373,10 @@ export const translations = {
       },
     },
     camera3d: {
+      takeApart: "Démonter l'appareil",
+      putBack: "Remonter l'appareil",
+      orbitHint: "Faites glisser pour tourner autour de l'appareil, touchez une pièce pour la découvrir.",
+      chooseParts: "Choisir une pièce",
       title: "Canon EOS DSLR 3D Interactive",
       subtitle: "Explorez les différents composants d'un appareil photo Canon DSLR en 3D. Cliquez sur les parties pour voir leur description détaillée et découvrez comment fonctionne un reflex numérique professionnel.",
       guideTitle: "Guide des composants Canon",
@@ -615,6 +642,12 @@ export const translations = {
         contactUs: "اتصل بنا",
         joinClub: "انضم إلى النادي",
       },
+      journey: {
+        hint: "مرّر للأسفل للدخول إلى العدسة",
+        skip: "تخطٍّ",
+        previousPhoto: "الصورة السابقة",
+        nextPhoto: "الصورة التالية",
+      },
       about: {
         title: "حول النادي",
         description1: "نادي التصوير الفوتوغرافي بكلية العلوم مكناس هو مساحة مخصصة لعشاق التصوير الفوتوغرافي والفيديو. مهمتنا هي تعزيز الفن البصري، وتطوير المهارات التقنية والإبداعية للطلاب، وتوثيق اللحظات المهمة في الحياة الجامعية.",
@@ -644,6 +677,8 @@ export const translations = {
       },
       upcoming: {
         title: "الأحداث القادمة",
+        pastBadge: "حصة سابقة",
+        pastTitle: "الحصة الأولى",
         badge: "قريباً",
         eventTitle: "الحصة الأولى",
         date: "الثلاثاء 8 ديسمبر 2026",
@@ -732,6 +767,21 @@ export const translations = {
     gallery: {
       title: "معرضنا",
       subtitle: "استكشف مجموعاتنا الفوتوغرافية",
+      room: "قاعة ثلاثية الأبعاد",
+      grid: "شبكة",
+      dragHint: "اسحب للدوران داخل القاعة، والمس صورة لتكبيرها.",
+      turnLeft: "الدوران يساراً",
+      turnRight: "الدوران يميناً",
+      close: "إغلاق",
+      categories: {
+        portrait: "بورتريه",
+        landscape: "مناظر طبيعية",
+        street: "تصوير الشارع",
+        architecture: "عمارة",
+        macro: "ماكرو",
+        sessions: "حصص النادي",
+        events: "فعاليات",
+      },
     },
     courses: {
       title: "الدروس والموارد",
@@ -836,6 +886,10 @@ export const translations = {
       of: "من",
     },
     camera3d: {
+      takeApart: "تفكيك الكاميرا",
+      putBack: "تركيب الكاميرا",
+      orbitHint: "اسحب للدوران حول الكاميرا، والمس قطعة لاكتشافها.",
+      chooseParts: "اختر قطعة",
       title: "كاميرا Canon EOS DSLR ثلاثية الأبعاد التفاعلية",
       subtitle: "استكشف المكونات المختلفة لكاميرا Canon DSLR ثلاثية الأبعاد. انقر على الأجزاء لرؤية وصفها التفصيلي واكتشف كيف تعمل كاميرا رقمية احترافية.",
       guideTitle: "دليل مكونات Canon",
@@ -1190,6 +1244,12 @@ export const translations = {
         contactUs: "Contact us",
         joinClub: "Join the club",
       },
+      journey: {
+        hint: "Scroll to enter the lens",
+        skip: "Skip",
+        previousPhoto: "Previous photo",
+        nextPhoto: "Next photo",
+      },
       about: {
         title: "About the club",
         description1: "The Photography Club of the Faculty of Sciences of Meknes is a space dedicated to photography and videography enthusiasts. Our mission is to promote visual arts, develop students' technical and creative skills, and document important moments in university life.",
@@ -1219,6 +1279,8 @@ export const translations = {
       },
       upcoming: {
         title: "Upcoming events",
+        pastBadge: "Past session",
+        pastTitle: "The first session",
         badge: "Coming soon",
         eventTitle: "First session",
         date: "Tuesday 8 December 2026",
@@ -1307,6 +1369,21 @@ export const translations = {
     gallery: {
       title: "Our gallery",
       subtitle: "Explore our photographic collections",
+      room: "3D room",
+      grid: "Grid",
+      dragHint: "Drag to look around the room, tap a photo to enlarge it.",
+      turnLeft: "Turn left",
+      turnRight: "Turn right",
+      close: "Close",
+      categories: {
+        portrait: "Portraits",
+        landscape: "Landscapes",
+        street: "Street",
+        architecture: "Architecture",
+        macro: "Macro",
+        sessions: "Club sessions",
+        events: "Events",
+      },
     },
     courses: {
       title: "Courses and Resources",
@@ -1411,6 +1488,10 @@ export const translations = {
       of: "of",
     },
     camera3d: {
+      takeApart: "Take the camera apart",
+      putBack: "Reassemble the camera",
+      orbitHint: "Drag to orbit the camera, tap a part to learn about it.",
+      chooseParts: "Choose a part",
       title: "Canon EOS DSLR 3D Interactive",
       subtitle: "Explore the different components of a Canon DSLR camera in 3D. Click on the parts to see their detailed description and discover how a professional digital camera works.",
       guideTitle: "Canon Components Guide",

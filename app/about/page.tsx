@@ -5,14 +5,15 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import TeamSection from "@/components/team-section"
 import { useLanguage } from "@/contexts/language-context"
+import PageTitle from "@/components/page-title"
 
 export default function AboutPage() {
   const { t } = useLanguage()
 
   return (
-    <div className="container mx-auto py-12 px-4 bg-white dark:bg-gray-900">
-      <h1 className="text-4xl font-bold mb-8 text-center text-gray-900 dark:text-white">{t("about.title")}</h1>
-
+    <>
+      <PageTitle title={t("about.title")} />
+      <div className="container mx-auto py-12 px-4 bg-white dark:bg-gray-900">
       {/* Hero section */}
       <div className="relative w-full h-[40vh] mb-12 rounded-xl overflow-hidden shadow-lg">
         <Image
@@ -302,6 +303,7 @@ export default function AboutPage() {
         </p>
         <TeamSection />
       </div>
-    </div>
+      </div>
+    </>
   )
 }

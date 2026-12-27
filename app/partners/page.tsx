@@ -6,6 +6,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Button } from "@/components/ui/button"
 import { ExternalLink } from "lucide-react"
 import { useLanguage } from "@/contexts/language-context"
+import PageTitle from "@/components/page-title"
 
 const partners = [
   {
@@ -113,12 +114,9 @@ export default function PartnersPage() {
   const { t } = useLanguage()
 
   return (
-    <div className="container mx-auto py-12 px-4 bg-white dark:bg-gray-900">
-      <h1 className="text-4xl font-bold mb-8 text-center text-gray-900 dark:text-white">{t("partners.title")}</h1>
-      <p className="text-lg text-center max-w-3xl mx-auto mb-12 text-gray-700 dark:text-gray-300">
-        {t("partners.subtitle")}
-      </p>
-
+    <>
+      <PageTitle title={t("partners.title")} subtitle={t("partners.subtitle")} />
+      <div className="container mx-auto py-12 px-4 bg-white dark:bg-gray-900">
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
         {partners.map((partner) => (
           <Card key={partner.id} className="flex flex-col h-full bg-white dark:bg-gray-900 border-gray-200 dark:border-gray-700">
@@ -153,6 +151,7 @@ export default function PartnersPage() {
           </Card>
         ))}
       </div>
-    </div>
+      </div>
+    </>
   )
 }

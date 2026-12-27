@@ -4,24 +4,17 @@ import CameraModel from "@/components/camera-model"
 import Image from "next/image"
 import { Card, CardContent } from "@/components/ui/card"
 import { useLanguage } from "@/contexts/language-context"
+import PageTitle from "@/components/page-title"
 
 export default function CameraPage() {
   const { t } = useLanguage()
 
   return (
-    <div className="container mx-auto py-8 bg-white dark:bg-gray-900">
-      <div className="max-w-4xl mx-auto">
-        <h1 className="text-4xl font-bold mb-6 text-center text-gray-900 dark:text-white">{t("camera3d.title")}</h1>
-        <p className="text-lg mb-8 text-center text-gray-700 dark:text-gray-300">
-          {t("camera3d.subtitle")}
-        </p>
-      </div>
+    <div className="bg-white pb-12 dark:bg-gray-900">
+      <PageTitle title={t("camera3d.title")} subtitle={t("camera3d.subtitle")} />
+      <CameraModel />
 
-      <div className="h-[80vh] w-full bg-gradient-to-b from-background to-muted/30 dark:from-gray-900 dark:to-gray-800 rounded-xl shadow-lg overflow-hidden">
-        <CameraModel />
-      </div>
-
-      <div className="max-w-4xl mx-auto mt-8">
+      <div className="max-w-4xl mx-auto mt-14 px-4">
         <h2 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">{t("camera3d.guideTitle")}</h2>
         <p className="mb-4 text-gray-700 dark:text-gray-300">
           {t("camera3d.guideDescription")}
@@ -71,7 +64,7 @@ export default function CameraPage() {
       </div>
 
       {/* Nouvelle section comparative entre hybride et reflex */}
-      <div className="max-w-4xl mx-auto mt-16 mb-8">
+      <div className="max-w-4xl mx-auto mt-16 mb-8 px-4">
         <h2 className="text-2xl font-bold mb-6 text-gray-900 dark:text-white">{t("camera3d.differencesTitle")}</h2>
 
         <div className="relative w-full aspect-[2/1] mb-8">

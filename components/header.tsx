@@ -93,14 +93,14 @@ export default function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-white/40 bg-white/70 backdrop-blur-xl dark:border-gray-800/60 dark:bg-gray-950/70">
+    <header className="dark sticky top-0 z-50 w-full bg-black/95 text-white">
       <nav className="mx-auto flex max-w-7xl items-center justify-between p-3 lg:px-8" aria-label="Global">
         <div className="flex lg:flex-1">
           <Link href="/" className="-m-1.5 p-1.5" onClick={scrollToTop}>
             <span className="sr-only">Photography Club FSM</span>
             <div className="relative h-12 w-12">
               <Image
-                src="/images/photography-club-logo.png"
+                src="/images/photography-logo-white.png"
                 alt="Photography Club FSM Logo"
                 fill
                 className="object-contain"
@@ -109,7 +109,7 @@ export default function Header() {
             </div>
           </Link>
         </div>
-        <div className="hidden lg:flex lg:gap-x-8 lg:items-center">
+        <div className="hidden lg:flex lg:gap-x-5 lg:items-center xl:gap-x-7">
           {navigation.map((item) => {
             const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href))
             if (item.key === "about" || item.key === "courses") {

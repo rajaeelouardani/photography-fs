@@ -5,6 +5,7 @@ import { Card } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Trophy } from "lucide-react"
 import { useLanguage } from "@/contexts/language-context"
+import PageTitle from "@/components/page-title"
 
 const competitions = [
   {
@@ -23,12 +24,9 @@ export default function CompetitionsPage() {
   const { t } = useLanguage()
 
   return (
-    <div className="container mx-auto py-12 px-4 bg-white dark:bg-gray-900">
-      <h1 className="text-4xl font-bold mb-8 text-center text-gray-900 dark:text-white">{t("competitions.title")}</h1>
-      <p className="text-lg text-center max-w-3xl mx-auto mb-12 text-gray-700 dark:text-gray-300">
-        {t("competitions.subtitle")}
-      </p>
-
+    <>
+      <PageTitle title={t("competitions.title")} subtitle={t("competitions.subtitle")} />
+      <div className="container mx-auto py-12 px-4 bg-white dark:bg-gray-900">
       <div className="space-y-12 max-w-5xl mx-auto">
         {competitions.map((competition) => (
           <Card key={competition.id} className="overflow-hidden bg-white dark:bg-gray-900 border-gray-200 dark:border-gray-700">
@@ -67,6 +65,7 @@ export default function CompetitionsPage() {
           </Card>
         ))}
       </div>
-    </div>
+      </div>
+    </>
   )
 }
