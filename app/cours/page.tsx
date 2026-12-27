@@ -146,7 +146,7 @@ export default function CoursesPage() {
                   </div>
                 </div>
 
-                <Button asChild size="lg" className="w-full sm:w-auto bg-red-600 dark:bg-red-700 hover:bg-red-700 dark:hover:bg-red-600">
+                <Button asChild size="lg" className="w-full sm:w-auto ">
                   <Link
                     href="https://www.linkedin.com/posts/photography-club-fsm-93a716363_bases-de-la-photographie-pr%C3%A9par%C3%A9-par-rajae-activity-7325119398166372352-KGY6"
                     target="_blank"
@@ -241,7 +241,7 @@ export default function CoursesPage() {
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button asChild size="lg" variant="default" className="bg-red-600 dark:bg-red-700 hover:bg-red-700 dark:hover:bg-red-600">
+                <Button asChild size="lg" variant="default">
                   <Link href="/contact">{t("courses.contactForSuggestions")}</Link>
                 </Button>
                 <Button asChild size="lg" variant="outline" className="border-gray-300 dark:border-gray-700">

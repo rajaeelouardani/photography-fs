@@ -32,7 +32,7 @@ export default function GalleryRoom({ sources, onOpen }: { sources: string[]; on
         role="group"
         aria-label={t("gallery.room")}
         tabIndex={0}
-        className="relative h-[min(76svh,760px)] min-h-[420px] cursor-grab touch-pan-y select-none overflow-hidden bg-[#0a0a0b] active:cursor-grabbing focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
+        className="relative h-[min(76svh,760px)] min-h-[420px] cursor-grab touch-pan-y select-none overflow-hidden bg-[#ececee] active:cursor-grabbing focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-black"
         onKeyDown={(e) => {
           if (e.key === "ArrowLeft") rotate(-0.35)
           if (e.key === "ArrowRight") rotate(0.35)
@@ -56,7 +56,7 @@ export default function GalleryRoom({ sources, onOpen }: { sources: string[]; on
         </div>
         {!ready && (
           <div className="absolute inset-0 grid place-items-center">
-            <div className="h-12 w-12 animate-spin rounded-full border-4 border-white/20 border-t-red-600" />
+            <div className="h-12 w-12 animate-spin rounded-full border-4 border-black/15 border-t-black" />
           </div>
         )}
         {[

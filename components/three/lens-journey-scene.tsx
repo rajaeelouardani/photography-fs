@@ -122,8 +122,8 @@ function Rig({
     c.width = c.height = 128
     const x = c.getContext("2d")!
     const g = x.createRadialGradient(64, 64, 0, 64, 64, 64)
-    g.addColorStop(0, "rgba(40,0,0,.6)")
-    g.addColorStop(1, "rgba(40,0,0,0)")
+    g.addColorStop(0, "rgba(0,0,0,.45)")
+    g.addColorStop(1, "rgba(0,0,0,0)")
     x.fillStyle = g
     x.fillRect(0, 0, 128, 128)
     return new THREE.CanvasTexture(c)
@@ -172,7 +172,7 @@ function Rig({
     scene.background = entered ? black : null
 
     if (shadow.current) {
-      shadow.current.visible = p < beats.enter
+      shadow.current.visible = !portrait && p < beats.enter
       shadow.current.position.set(holder.current?.position.x ?? 0, (portrait ? 1.15 : 0) * (1 - face) - 1.55, 0)
       ;(shadow.current.material as THREE.MeshBasicMaterial).opacity = 1 - face
     }

@@ -80,7 +80,7 @@ function Frame({ item, radius, onOpen, turn }: { item: Placed; radius: number; o
         <group ref={group}>
           <mesh position={[0, 0, -0.04]}>
             <boxGeometry args={[item.w + 0.14, item.h + 0.14, 0.05]} />
-            <meshBasicMaterial color="#ffffff" toneMapped={false} />
+            <meshBasicMaterial color="#0a0a0b" toneMapped={false} />
           </mesh>
           <mesh
             onClick={(e: ThreeEvent<MouseEvent>) => {
@@ -149,12 +149,12 @@ function Room({ sources, turn, onOpen, onReady }: { sources: string[]; turn: Mut
     <>
       <mesh>
         <cylinderGeometry args={[layout.wall, layout.wall, 5.4, 96, 1, true]} />
-        <meshBasicMaterial color="#b91c1c" side={THREE.BackSide} toneMapped={false} />
+        <meshBasicMaterial color="#ececee" side={THREE.BackSide} toneMapped={false} />
       </mesh>
       {[-2.7, 2.7].map((y) => (
         <mesh key={y} position={[0, y, 0]} rotation={[y < 0 ? -Math.PI / 2 : Math.PI / 2, 0, 0]}>
           <circleGeometry args={[layout.wall, 96]} />
-          <meshBasicMaterial color={y < 0 ? "#0a0a0b" : "#141416"} />
+          <meshBasicMaterial color={y < 0 ? "#bdbdc1" : "#ffffff"} />
         </mesh>
       ))}
       {layout.placed.map((item) => (
@@ -179,7 +179,7 @@ export default function GalleryRoomScene({
 }) {
   return (
     <Canvas dpr={[1, 1.75]} frameloop={running ? "always" : "never"} camera={{ fov: 48, near: 0.1, far: 60, position: [0, 0, 0] }} style={{ touchAction: "pan-y" }}>
-      <color attach="background" args={["#0a0a0b"]} />
+      <color attach="background" args={["#ececee"]} />
       <Room sources={sources} turn={turn} onOpen={onOpen} onReady={onReady} />
     </Canvas>
   )

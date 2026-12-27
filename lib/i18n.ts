@@ -79,8 +79,6 @@ export const translations = {
       },
       upcoming: {
         title: "Événements à venir",
-        pastBadge: "Séance passée",
-        pastTitle: "La première séance",
         badge: "Bientôt",
         eventTitle: "Première séance",
         date: "Mardi 8 décembre 2026",
@@ -677,8 +675,6 @@ export const translations = {
       },
       upcoming: {
         title: "الأحداث القادمة",
-        pastBadge: "حصة سابقة",
-        pastTitle: "الحصة الأولى",
         badge: "قريباً",
         eventTitle: "الحصة الأولى",
         date: "الثلاثاء 8 ديسمبر 2026",
@@ -1279,8 +1275,6 @@ export const translations = {
       },
       upcoming: {
         title: "Upcoming events",
-        pastBadge: "Past session",
-        pastTitle: "The first session",
         badge: "Coming soon",
         eventTitle: "First session",
         date: "Tuesday 8 December 2026",

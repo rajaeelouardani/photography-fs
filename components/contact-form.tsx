@@ -96,7 +96,7 @@ export default function ContactForm() {
           {fieldErrors?.message && <p className="text-sm text-destructive mt-1">{fieldErrors.message[0]}</p>}
         </div>
 
-        <Button type="submit" className="w-full bg-red-600 dark:bg-red-700 hover:bg-red-700 dark:hover:bg-red-600" disabled={isPending}>
+        <Button type="submit" className="w-full " disabled={isPending}>
           {isPending ? (
             <>
               <Loader2 className="mr-2 h-4 w-4 animate-spin" />

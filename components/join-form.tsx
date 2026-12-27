@@ -96,7 +96,7 @@ export default function JoinForm() {
         />
       </div>
 
-      <Button type="submit" className="w-full bg-red-600 dark:bg-red-700 hover:bg-red-700 dark:hover:bg-red-600 text-white">
+      <Button type="submit" className="w-full ">
         {t("join.submit")}
       </Button>
       <p className="text-sm text-gray-600 dark:text-gray-400">{t("join.note")}</p>

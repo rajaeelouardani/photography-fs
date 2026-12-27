@@ -1,6 +1,5 @@
 import Image from "next/image"
 import Link from "next/link"
-import Reveal from "@/components/reveal"
 
 const partners = [
   {
@@ -63,30 +62,20 @@ const partners = [
 
 export default function PartnerLogos() {
   return (
-    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 items-stretch">
-      {partners.map((partner, index) => (
-        <Reveal key={partner.name} delay={index * 60}>
-        <Link
-          href={partner.url}
-          className="group flex h-full flex-col items-center justify-center gap-3 p-4 bg-white dark:bg-gray-900 rounded-lg shadow-sm dark:shadow-gray-800/50 hover:-translate-y-1 hover:shadow-md dark:hover:shadow-gray-700/50 transition-all duration-500 border border-gray-200 dark:border-gray-700"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <div className={`relative h-16 w-full ${"dark" in partner && partner.dark ? "rounded-md bg-black" : ""}`}>
-            <Image
-              src={partner.logo || "/placeholder.svg"}
-              alt={`Logo ${partner.name}`}
-              fill
-              sizes="180px"
-              className="object-contain transition-transform duration-500 group-hover:scale-105"
-            />
-          </div>
-          <span className="text-sm font-medium text-center leading-tight text-gray-800 dark:text-gray-200">
-            {partner.name}
-          </span>
-        </Link>
-        </Reveal>
+    <ul className="grid grid-cols-3 items-center gap-3 sm:grid-cols-4 lg:grid-cols-6">
+      {partners.map((partner) => (
+        <li key={partner.name}>
+          <Link
+            href={partner.url}
+            title={partner.name}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`relative block h-20 rounded-md transition-transform duration-300 hover:-translate-y-1 ${partner.dark ? "bg-black" : "bg-white"}`}
+          >
+            <Image src={partner.logo} alt={partner.name} fill sizes="180px" className="object-contain p-3" />
+          </Link>
+        </li>
       ))}
-    </div>
+    </ul>
   )
 }

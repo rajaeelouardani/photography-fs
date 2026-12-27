@@ -99,7 +99,7 @@ export default function VideoGallery({ categories }) {
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity">
-                <div className="rounded-full bg-primary/90 dark:bg-red-600/90 p-4">
+                <div className="rounded-full bg-primary/90  p-4">
                   <Play className="h-8 w-8 text-white" />
                 </div>
               </div>

@@ -38,7 +38,7 @@ export default function GalleryGrid() {
               className={cn(
                 "min-h-11 rounded-full border px-4 text-sm font-semibold transition",
                 category === id
-                  ? "border-red-600 bg-red-600 text-white"
+                  ? "border-black bg-black text-white dark:border-white dark:bg-white dark:text-black"
                   : "border-gray-300 text-gray-800 hover:border-gray-900 dark:border-gray-700 dark:text-gray-200 dark:hover:border-white",
               )}
             >

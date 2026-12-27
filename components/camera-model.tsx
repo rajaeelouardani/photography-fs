@@ -57,8 +57,8 @@ export default function CameraModel() {
   const running = useOnScreen(box)
 
   return (
-    <div ref={box} className="grid bg-red-600 text-white lg:grid-cols-[minmax(0,1fr)_22rem]">
-      <div className="relative h-[62svh] min-h-[400px] bg-[radial-gradient(circle_at_50%_42%,#f0443c_0%,#dc2626_42%,#a81414_100%)] lg:h-[min(78svh,760px)]">
+    <div ref={box} className="grid bg-gray-100 text-white lg:grid-cols-[minmax(0,1fr)_22rem]">
+      <div className="relative h-[62svh] min-h-[400px] bg-[radial-gradient(circle_at_50%_42%,#ffffff_0%,#f1f1f2_45%,#cfcfd2_100%)] lg:h-[min(78svh,760px)]">
         {can3D && (
           <Canvas dpr={[1, 1.75]} frameloop={running ? "always" : "never"} camera={{ fov: 35, position: [-4.6, 2.2, 7.4] }} style={{ touchAction: "pan-y" }}>
             <StudioLight />
@@ -66,7 +66,7 @@ export default function CameraModel() {
               <ReflexCamera explode={amount} onSelect={setSelected} />
               {selected && <Marker part={selected} amount={amount} />}
             </Stage>
-            <ContactShadows position={[0, -1.7, 0]} opacity={0.5} scale={12} blur={2.4} far={3} color="#2a0000" />
+            <ContactShadows position={[0, -1.7, 0]} opacity={0.5} scale={12} blur={2.4} far={3} color="#000000" />
             <OrbitControls enablePan={false} enableZoom={false} autoRotate={!selected && !open} autoRotateSpeed={0.5} minPolarAngle={0.5} maxPolarAngle={2} />
           </Canvas>
         )}
@@ -74,7 +74,7 @@ export default function CameraModel() {
           <button
             type="button"
             onClick={() => setOpen(!open)}
-            className="pointer-events-auto min-h-12 rounded-full bg-black px-7 font-semibold text-white transition hover:bg-gray-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            className="pointer-events-auto min-h-12 rounded-full bg-black px-7 font-semibold text-white transition hover:bg-gray-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
           >
             {open ? t("camera3d.putBack") : t("camera3d.takeApart")}
           </button>
@@ -112,7 +112,7 @@ export default function CameraModel() {
               onClick={() => setSelected(name)}
               className={cn(
                 "min-h-10 rounded-full border px-3.5 py-1.5 text-start text-sm transition",
-                selected === name ? "border-red-600 bg-red-600 text-white" : "border-white/30 text-gray-200 hover:border-white",
+                selected === name ? "border-white bg-white text-black" : "border-white/30 text-gray-200 hover:border-white",
               )}
             >
               {t(`camera3d.components.${name}.name`)}

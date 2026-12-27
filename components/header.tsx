@@ -199,7 +199,7 @@ export default function Header() {
                             className={cn(
                               "block rounded-lg px-4 py-3 text-base font-semibold transition-colors",
                               pathname === link.href
-                                ? "bg-red-600 dark:bg-red-700 text-white"
+                                ? "bg-black text-white dark:bg-white dark:text-black"
                                 : "text-gray-900 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800",
                             )}
                           >
@@ -217,7 +217,7 @@ export default function Header() {
                       className={cn(
                         "block rounded-lg px-4 py-3 text-base font-semibold transition-colors",
                         isActive
-                          ? "bg-red-600 dark:bg-red-700 text-white"
+                          ? "bg-black text-white dark:bg-white dark:text-black"
                           : "text-gray-900 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800",
                       )}
                     >

@@ -14,14 +14,12 @@ const Scene = dynamic(() => import("@/components/three/lens-journey-scene"), { s
 
 const pick = (category: PhotoCategory, ...numbers: number[]) => numbers.map((n) => photos[category][n - 1])
 
-/** Les étapes traversées dans l'objectif, trois photos par univers. */
+/** Les étapes traversées dans l'objectif, deux photos par univers pour un trajet court. */
 const stops: { category: PhotoCategory; sources: string[] }[] = [
-  { category: "portrait", sources: pick("portrait", 5, 1, 6) },
-  { category: "landscape", sources: pick("landscape", 5, 4, 3) },
-  { category: "architecture", sources: pick("architecture", 3, 9, 4) },
-  { category: "street", sources: pick("street", 2, 7, 5) },
-  { category: "macro", sources: pick("macro", 1, 2) },
-  { category: "sessions", sources: pick("sessions", 1, 2, 3) },
+  { category: "portrait", sources: pick("portrait", 5, 1) },
+  { category: "landscape", sources: pick("landscape", 5, 4) },
+  { category: "architecture", sources: pick("architecture", 3, 4) },
+  { category: "sessions", sources: pick("sessions", 1, 2) },
 ]
 const sources = stops.flatMap((s) => s.sources)
 
@@ -67,9 +65,9 @@ export default function LensJourney() {
   return (
     <section
       ref={section}
-      className={cn("relative bg-red-600", enabled === false ? "h-[calc(100svh-7rem)] min-h-[600px]" : "h-[520vh]")}
+      className={cn("relative bg-gray-100", enabled === false ? "h-[calc(100svh-7rem)] min-h-[600px]" : "h-[260vh]")}
     >
-      <div className="sticky top-0 h-[100svh] max-h-full overflow-hidden bg-[radial-gradient(circle_at_68%_42%,#f0443c_0%,#dc2626_38%,#a81414_100%)] text-white">
+      <div className="sticky top-0 h-[100svh] max-h-full overflow-hidden bg-[radial-gradient(circle_at_68%_42%,#ffffff_0%,#f1f1f2_45%,#cfcfd2_100%)] text-black">
         {enabled === false && (
           <Image
             src="/images/reflex-club.webp"
@@ -97,17 +95,17 @@ export default function LensJourney() {
             <h1 className="font-display text-[clamp(2.6rem,6.4vw,5.4rem)] font-extrabold leading-[0.95] tracking-tight">
               Photography Club FSM
             </h1>
-            <p className="mt-5 max-w-md text-lg leading-relaxed text-white md:text-xl">{t("home.hero.tagline")}</p>
+            <p className="mt-5 max-w-md text-lg leading-relaxed text-gray-800 md:text-xl">{t("home.hero.tagline")}</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
                 href="/inscription"
-                className="inline-flex min-h-12 items-center rounded-full bg-black px-7 font-semibold text-white transition hover:bg-gray-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                className="inline-flex min-h-12 items-center rounded-full bg-black px-7 font-semibold text-white transition hover:bg-gray-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
               >
                 {t("home.hero.joinClub")}
               </Link>
               <Link
                 href="/gallery"
-                className="inline-flex min-h-12 items-center rounded-full bg-white px-7 font-semibold text-black transition hover:bg-red-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                className="inline-flex min-h-12 items-center rounded-full border border-black px-7 font-semibold text-black transition hover:bg-black hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
               >
                 {t("home.hero.discoverGallery")}
               </Link>
@@ -131,7 +129,7 @@ export default function LensJourney() {
                   <p
                     key={s.category}
                     className={cn(
-                      "font-display absolute bottom-0 start-0 text-4xl font-extrabold tracking-tight [text-shadow:0_2px_24px_rgba(0,0,0,.8)] transition duration-500 md:text-6xl",
+                      "font-display absolute bottom-0 text-white start-0 text-3xl font-extrabold tracking-tight [text-shadow:0_2px_24px_rgba(0,0,0,.8)] transition duration-500 md:text-6xl",
                       stop === i ? "translate-y-0 opacity-100" : stop > i ? "-translate-y-6 opacity-0" : "translate-y-6 opacity-0",
                     )}
                   >

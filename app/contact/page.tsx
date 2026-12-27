@@ -17,7 +17,7 @@ export default function ContactPage() {
       <PageTitle title={t("contact.title")} subtitle={t("contact.subtitle")} />
       <div className="container mx-auto py-12 px-4">
       <div className="flex justify-center mb-12">
-        <Button asChild className="bg-red-600 dark:bg-red-700 hover:bg-red-700 dark:hover:bg-red-600 text-white">
+        <Button asChild>
           <Link href="/inscription">{t("home.hero.joinClub")}</Link>
         </Button>
       </div>
