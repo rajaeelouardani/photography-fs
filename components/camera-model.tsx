@@ -1,7 +1,7 @@
 "use client"
 
-import { useRef, useState, type MutableRefObject } from "react"
-import { Canvas, useFrame } from "@react-three/fiber"
+import { useRef, useState, type MutableRefObject, type ReactNode } from "react"
+import { Canvas, useFrame, useThree } from "@react-three/fiber"
 import { ContactShadows, Html, OrbitControls } from "@react-three/drei"
 import * as THREE from "three"
 import { X } from "lucide-react"
@@ -13,11 +13,19 @@ import { useLanguage } from "@/contexts/language-context"
 
 const partNames = Object.keys(partLayout)
 
-function Explode({ open, amount }: { open: boolean; amount: MutableRefObject<number> }) {
+/** Écarte les pièces, et réduit l'ensemble pour qu'il tienne toujours dans le cadre. */
+function Stage({ open, amount, children }: { open: boolean; amount: MutableRefObject<number>; children: ReactNode }) {
+  const ref = useRef<THREE.Group>(null)
+  const { size } = useThree()
   useFrame((_, delta) => {
     amount.current = THREE.MathUtils.damp(amount.current, open ? 1 : 0, 4, Math.min(delta, 0.05))
+    const e = amount.current
+    const fit = Math.min(1, (size.width / size.height) * 0.92)
+    const scale = fit * (1 - 0.3 * e)
+    ref.current?.scale.setScalar(scale)
+    ref.current?.position.set(0, 0, -(0.75 + 0.7 * e) * scale)
   })
-  return null
+  return <group ref={ref}>{children}</group>
 }
 
 function Marker({ part, amount }: { part: string; amount: MutableRefObject<number> }) {
@@ -54,9 +62,10 @@ export default function CameraModel() {
         {can3D && (
           <Canvas dpr={[1, 1.75]} frameloop={running ? "always" : "never"} camera={{ fov: 35, position: [-4.6, 2.2, 7.4] }} style={{ touchAction: "pan-y" }}>
             <StudioLight />
-            <Explode open={open} amount={amount} />
-            <ReflexCamera explode={amount} onSelect={setSelected} />
-            {selected && <Marker part={selected} amount={amount} />}
+            <Stage open={open} amount={amount}>
+              <ReflexCamera explode={amount} onSelect={setSelected} />
+              {selected && <Marker part={selected} amount={amount} />}
+            </Stage>
             <ContactShadows position={[0, -1.7, 0]} opacity={0.5} scale={12} blur={2.4} far={3} color="#2a0000" />
             <OrbitControls enablePan={false} enableZoom={false} autoRotate={!selected && !open} autoRotateSpeed={0.5} minPolarAngle={0.5} maxPolarAngle={2} />
           </Canvas>
@@ -73,7 +82,7 @@ export default function CameraModel() {
       </div>
 
       <div className="flex flex-col bg-black p-5 lg:h-[min(78svh,760px)] lg:overflow-y-auto lg:p-6">
-        <div aria-live="polite" className="lg:min-h-[13rem]">
+        <div aria-live="polite" className="shrink-0 bg-black pb-3 lg:sticky lg:-top-6 lg:z-10 lg:-mt-6 lg:min-h-[13rem] lg:pt-6">
           {selected ? (
             <>
               <div className="flex items-start justify-between gap-3">

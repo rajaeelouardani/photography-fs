@@ -46,7 +46,10 @@ function hang(items: { src: string; texture: THREE.Texture }[]) {
       run += step
     })
   })
-  return { placed, radius, limit: full ? Infinity : Math.max(0, longest / radius / 2 - 0.25) }
+  // Les photos sont planes : le mur recule assez pour ne pas couper leurs bords.
+  const widest = Math.max(...placed.map((p) => p.w)) / 2 + 0.07
+  const wall = Math.hypot(radius + 0.07, widest) + 0.05
+  return { placed, radius, wall, limit: full ? Infinity : Math.max(0, longest / radius / 2 - 0.25) }
 }
 
 function Frame({ item, radius, onOpen, turn }: { item: Placed; radius: number; onOpen: (src: string) => void; turn: MutableRefObject<Turn> }) {
@@ -145,12 +148,12 @@ function Room({ sources, turn, onOpen, onReady }: { sources: string[]; turn: Mut
   return (
     <>
       <mesh>
-        <cylinderGeometry args={[layout.radius + 0.12, layout.radius + 0.12, 5.4, 96, 1, true]} />
+        <cylinderGeometry args={[layout.wall, layout.wall, 5.4, 96, 1, true]} />
         <meshBasicMaterial color="#b91c1c" side={THREE.BackSide} toneMapped={false} />
       </mesh>
       {[-2.7, 2.7].map((y) => (
         <mesh key={y} position={[0, y, 0]} rotation={[y < 0 ? -Math.PI / 2 : Math.PI / 2, 0, 0]}>
-          <circleGeometry args={[layout.radius + 0.12, 96]} />
+          <circleGeometry args={[layout.wall, 96]} />
           <meshBasicMaterial color={y < 0 ? "#0a0a0b" : "#141416"} />
         </mesh>
       ))}
