@@ -2,15 +2,16 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, ExternalLink } from "lucide-react"
+import { ArrowRight, Download, ExternalLink } from "lucide-react"
+import Book from "@/components/course/book"
 import Coverflow from "@/components/coverflow"
 import GlowCard from "@/components/glow-card"
 import PageTitle from "@/components/page-title"
-import PDFViewer from "@/components/pdf-viewer"
 import SectionHeading from "@/components/section-heading"
 import Tilt from "@/components/tilt"
 import { pill } from "@/components/ui/button-classes"
 import { useLanguage } from "@/contexts/language-context"
+import { courseContent, COURSE_PDF } from "@/lib/course"
 import { lessons } from "@/lib/lessons"
 
 const COURSE_URL =
@@ -20,6 +21,7 @@ const classroom = [1, 2, 3, 4].map((n) => `/images/cours-salle-${n}.jpg`)
 
 export default function CoursesPage() {
   const { t, language } = useLanguage()
+  const course = courseContent[language]
 
   return (
     <div className="bg-white text-gray-950 dark:bg-gray-950 dark:text-white">
@@ -54,45 +56,34 @@ export default function CoursesPage() {
         </div>
       </section>
 
-      <section className="bg-gray-100 dark:bg-black">
+      <section className="overflow-hidden bg-black bg-[radial-gradient(55%_45%_at_50%_58%,#3d3d3d,transparent)] text-white">
         <div className="mx-auto max-w-7xl px-5 py-14 md:px-8 md:py-20">
-          <SectionHeading title={t("courses.featured")} className="mb-10" />
-          <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-12">
+          <div className="mb-12 grid items-end gap-x-16 gap-y-6 lg:grid-cols-[1.1fr_1fr]">
+            <SectionHeading title={course.title} />
             <div>
-              <h3 className="font-display text-3xl font-extrabold leading-tight tracking-tight">{t("courses.courseTitle")}</h3>
-              <p className="mt-2 text-gray-600 dark:text-gray-400">
-                {t("courses.courseAuthor")}, 31 {t("courses.coursePages")}
-              </p>
-              <p className="mt-5 text-lg leading-relaxed text-gray-700 dark:text-gray-300">{t("courses.courseDescription")}</p>
-              <dl className="mt-6 divide-y divide-gray-300 border-y border-gray-300 dark:divide-gray-800 dark:border-gray-800">
-                {["techniques", "composition", "practice"].map((key) => (
-                  <div key={key} className="grid gap-x-4 py-3 sm:grid-cols-[9rem_1fr]">
-                    <dt className="font-bold">{t(`courses.${key}`)}</dt>
-                    <dd className="text-gray-700 dark:text-gray-300">{t(`courses.${key}Desc`)}</dd>
-                  </div>
-                ))}
-              </dl>
-              <h4 className="mt-6 font-bold">{t("courses.whatYouWillLearn")}</h4>
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {["manualSettings", "compositionFraming", "lightManagement", "retouchingTechniques", "photographicStyles", "practicalExercises"].map((key) => (
-                  <li key={key} className="rounded-full border border-gray-300 bg-white px-4 py-2 text-sm font-medium dark:border-gray-700 dark:bg-gray-900">
-                    {t(`courses.${key}`)}
-                  </li>
-                ))}
-              </ul>
-              <a href={COURSE_URL} target="_blank" rel="noopener noreferrer" className={`${pill.solid} mt-8 py-2`}>
-                {t("courses.viewFullCourse")}
-                <ExternalLink className="h-4 w-4 shrink-0" />
-              </a>
+              <p className="text-lg leading-relaxed text-gray-300">{t("courses.courseDescription")}</p>
+              <p className="mt-2 text-gray-300">{course.author}</p>
             </div>
-            <div className="h-[34rem] overflow-hidden rounded-3xl border border-gray-300 dark:border-gray-800 lg:h-auto lg:min-h-[42rem]">
-              <PDFViewer pdfUrl="/Partie1.pdf" title={t("courses.pdfTitle")} showControls currentLang={language || "fr"} className="!rounded-none" />
-            </div>
+          </div>
+          <Book />
+          <div className="mt-10 flex flex-wrap justify-center gap-3">
+            <Link href="/cours/bases" className={pill.onDark}>
+              {course.bookOpen}
+              <ArrowRight className="h-4 w-4 shrink-0 rtl:rotate-180" />
+            </Link>
+            <a href={COURSE_PDF} download="Bases-de-la-photographie.pdf" className={pill.outlineOnDark}>
+              <Download className="h-4 w-4 shrink-0" />
+              {course.download}
+            </a>
+            <a href={COURSE_URL} target="_blank" rel="noopener noreferrer" className={pill.outlineOnDark}>
+              {t("courses.viewFullCourse")}
+              <ExternalLink className="h-4 w-4 shrink-0" />
+            </a>
           </div>
         </div>
       </section>
 
-      <section className="overflow-hidden bg-black py-14 text-white dark:bg-gray-950 md:py-20">
+      <section className="overflow-hidden border-t border-white/15 bg-black py-14 text-white dark:bg-gray-950 md:py-20">
         <div className="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-[1fr_1.15fr] md:gap-16 md:px-8">
           <SectionHeading title={t("courses.workshopsInImages")} />
           <div className="space-y-4 text-lg leading-relaxed text-gray-300">

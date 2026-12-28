@@ -71,6 +71,7 @@ export default function Header() {
 
   const courseLinks = [
     { href: "/cours", label: t("nav.courseOverview") },
+    { href: "/cours/bases", label: t("nav.basics") },
     { href: "/cours/photographe", label: t("nav.bePhotographer") },
     { href: "/cours/videographe", label: t("nav.beVideographer") },
     { href: "/cours/montage-cadrage", label: t("nav.editingFraming") },

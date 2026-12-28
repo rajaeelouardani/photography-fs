@@ -134,6 +134,68 @@
   }
 }
 
+/* Cours : curseurs, perforations de pellicule. */
+.course-range {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 2.75rem;
+  background: transparent;
+  cursor: pointer;
+}
+.course-range::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 3px;
+  background: #ffffff80;
+}
+.course-range::-moz-range-track {
+  height: 3px;
+  border-radius: 3px;
+  background: #ffffff80;
+}
+.course-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 1.625rem;
+  height: 1.625rem;
+  margin-top: calc(1.5px - 0.8125rem);
+  border: 6px solid #fff;
+  border-radius: 50%;
+  background: #000;
+}
+.course-range::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 1.625rem;
+  height: 1.625rem;
+  border: 6px solid #fff;
+  border-radius: 50%;
+  background: #000;
+}
+.course-range:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+  border-radius: 0.5rem;
+}
+
+.film-holes {
+  background: repeating-linear-gradient(90deg, transparent 0 9px, #fff 9px 23px, transparent 23px 32px);
+  mask: linear-gradient(#000, #000) center / 100% 9px no-repeat;
+}
+
+/* Feuilles du livre : la rotation, et l'ombre dans le pli. */
+.book-leaf {
+  transition: transform 1s cubic-bezier(0.3, 0, 0.2, 1);
+}
+.book-shade {
+  pointer-events: none;
+  background: linear-gradient(90deg, #0006, #0000 9%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .book-leaf {
+    transition: none;
+  }
+}
+
 .theme-icon-dark,
 html.dark .theme-icon-light {
   display: none;
