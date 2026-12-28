@@ -64,7 +64,7 @@ function seeded(seed: number) {
   }
 }
 
-function mannequin(coat: string) {
+export function mannequin(coat: string) {
   const g = new THREE.Group()
   const clay = material("#d9d4cc", 0.7)
   const cloth = material(coat, 0.95)
@@ -159,7 +159,7 @@ function sky(top: string, low: string) {
   return texture
 }
 
-function build(id: SceneId): World {
+export function build(id: SceneId): World {
   const scene = new THREE.Scene()
   const night = id === "night"
   const random = seeded(id === "sport" ? 41 : 17)

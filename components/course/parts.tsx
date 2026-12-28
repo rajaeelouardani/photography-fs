@@ -132,3 +132,42 @@ export function FilmStrip({ items, label }: { items: { date: string; text: strin
     </div>
   )
 }
+
+/** Étapes numérotées, sur deux colonnes. */
+export function Steps({ items }: { items: { name: string; text: string }[] }) {
+  return (
+    <ol className="grid gap-x-10 md:grid-cols-2">
+      {items.map((s, i) => (
+        <li key={s.name} className="grid grid-cols-[2.5rem_1fr] border-t border-gray-200 py-5 dark:border-gray-800">
+          <span className="font-display text-2xl font-extrabold leading-none">{i + 1}</span>
+          <div>
+            <h4 className="font-bold">{s.name}</h4>
+            <p className="mt-1 leading-relaxed text-gray-700 dark:text-gray-300">{s.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+/** Notions courtes sur deux colonnes, avec un raccourci clavier éventuel. */
+export function Notes({ items, shortcut }: { items: { name: string; text: string; key?: string }[]; shortcut?: string }) {
+  return (
+    <dl className="grid gap-x-10 border-t border-gray-200 dark:border-gray-800 md:grid-cols-2">
+      {items.map((x) => (
+        <div key={x.name} className="border-b border-gray-200 py-4 dark:border-gray-800">
+          <dt className="flex items-center justify-between gap-3 font-bold">
+            {x.name}
+            {x.key && (
+              <kbd dir="ltr" className="shrink-0 rounded-md border border-gray-400 px-2 py-0.5 font-sans text-sm font-semibold dark:border-gray-600">
+                <span className="sr-only">{shortcut} </span>
+                {x.key}
+              </kbd>
+            )}
+          </dt>
+          <dd className="mt-1 leading-relaxed text-gray-700 dark:text-gray-300">{x.text}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}

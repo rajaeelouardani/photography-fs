@@ -9,7 +9,7 @@ export type { CourseContent }
 export const COURSE_PDF = "/Partie1.pdf"
 
 /** Ordre des chapitres ; la clé sert aussi d'ancre dans l'adresse de la page. */
-export const chapterIds = ["origins", "genres", "gear", "exposure", "bodies", "controls", "editing", "product", "cinema"] as const
+export const chapterIds = ["origins", "genres", "gear", "exposure", "bodies", "controls", "editing", "software", "product", "cinema"] as const
 export type ChapterId = (typeof chapterIds)[number]
 
 const base = (name: string) => `/images/cours/bases/${name}.jpg`

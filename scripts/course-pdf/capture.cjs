@@ -50,13 +50,29 @@ const shots = {
     ["angle-face", "bouton:4"],
     ["sans-diffuseur", "bouton:5", "trepied"],
   ],
-  cinema: [["zootrope", [0, 1]]],
+  // Interrupteur 0 : synchroniser la série. Le deuxième cadre du chapitre contient les calques.
+  software: [["serie", "inter:0"]],
+  "software/1": [
+    ["calques-ecartes", [0, 80]],
+    ["calques-reunis", [0, 0]],
+  ],
+  // Boutons : 0-5 échelle de plan, 6-10 mouvement, 11-14 angle. Interrupteurs : 0-2 lumières.
+  cinema: [
+    ...Array.from({ length: 6 }, (_, i) => [`plan-${i}`, `bouton:${i}`]),
+    ...Array.from({ length: 4 }, (_, i) => [`angle-${i}`, "bouton:2", `bouton:${i + 11}`]),
+    ["lumiere-1", "bouton:11", "bouton:3", "inter:1", "inter:2"],
+    ["lumiere-2", "inter:1"],
+    ["lumiere-3", "inter:2"],
+  ],
+  "cinema/1": [["zootrope", [0, 1]]],
 }
 
 ;(async () => {
   fs.mkdirSync(out, { recursive: true })
   const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] })
-  for (const [chapter, list] of Object.entries(shots)) {
+  for (const [key, list] of Object.entries(shots)) {
+    // « chapitre/n » : le énième cadre 3D du chapitre.
+    const [chapter, index = "0"] = key.split("/")
     if (only && !only.includes(chapter)) continue
     const page = await browser.newPage({ viewport: { width: chapter === "bodies" ? 700 : 1280, height: 900 }, deviceScaleFactor: chapter === "bodies" ? 2 : 1.4 })
     await page.addInitScript(() => {
@@ -65,7 +81,7 @@ const shots = {
     })
     await page.goto(`${site}/cours/bases#${chapter}`, { timeout: 90000 })
     await page.locator(`nav a[href="#${chapter}"][aria-current="step"]`).waitFor()
-    const lab = page.locator("article .rounded-3xl.bg-black").first()
+    const lab = page.locator("article .rounded-3xl.bg-black").nth(Number(index))
     const scene = lab.locator(":scope > .relative").first()
     await page.waitForTimeout(2500)
     await scene.evaluate((el) => window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 120, behavior: "instant" }))
@@ -76,7 +92,8 @@ const shots = {
         if (Array.isArray(step)) await lab.locator(".course-range").nth(step[0]).fill(String(step[1]))
         else if (step === "trepied") {
           if ((await lab.locator('[role="switch"]').getAttribute("aria-checked")) === String(chapter === "product")) await lab.locator('[role="switch"]').click()
-        } else if (step === "declencher") await lab.getByRole("button", { name: "Déclencher" }).click()
+        } else if (step.startsWith("inter:")) await lab.locator('[role="switch"]').nth(Number(step.split(":")[1])).click()
+        else if (step === "declencher") await lab.getByRole("button", { name: "Déclencher" }).click()
         else await lab.locator("button[aria-pressed]").nth(Number(step.split(":")[1])).click()
       }
       const file = path.join(out, `${name}.jpg`)

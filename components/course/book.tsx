@@ -6,7 +6,7 @@ import { useLanguage } from "@/contexts/language-context"
 import { courseContent } from "@/lib/course"
 import { cn } from "@/lib/utils"
 
-const PAGES = 24
+const PAGES = 34
 const source = (page: number) => `/images/cours/livre/${page}.webp`
 
 /**

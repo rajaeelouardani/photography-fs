@@ -4,19 +4,23 @@ import { useEffect, useRef, useState, type ComponentType } from "react"
 import dynamic from "next/dynamic"
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowUpRight, Backpack, Camera } from "lucide-react"
+import { ArrowUpRight, Backpack, Camera, ChevronDown, Eye, EyeOff } from "lucide-react"
 import GlowCard from "@/components/glow-card"
 import { pill } from "@/components/ui/button-classes"
 import { genrePhotos, toolPhotos, type ChapterId, type CourseContent } from "@/lib/course"
+import { cameras } from "@/lib/course/cameras"
 import { neutral, themes, type Adjustments, type Theme } from "@/lib/course/retouch"
 import { cn } from "@/lib/utils"
-import { Choice, FilmStrip, Heading, Lab, Rows, Slider, Switch } from "./parts"
+import { Choice, FilmStrip, Heading, Lab, Notes, Rows, Slider, Steps, Switch } from "./parts"
+import RealCameras, { Credit } from "./real-cameras"
 import type { PhotoSettings, SceneId } from "./photo-engine"
 
 const ObscuraScene = dynamic(() => import("./obscura-scene"), { ssr: false })
 const LightPathScene = dynamic(() => import("./light-path-scene"), { ssr: false })
 const ProductScene = dynamic(() => import("./product-scene"), { ssr: false })
 const ZoetropeScene = dynamic(() => import("./zoetrope-scene"), { ssr: false })
+const CinemaScene = dynamic(() => import("./cinema-scene"), { ssr: false })
+const LayersScene = dynamic(() => import("./layers-scene"), { ssr: false })
 const RetouchCanvas = dynamic(() => import("./retouch-canvas"), { ssr: false })
 const PhotoView = dynamic(() => import("./photo-view"), { ssr: false })
 
@@ -321,6 +325,23 @@ function Bodies({ c }: Props) {
           {b.paths[shooting ? (`${kind}Shot` as const) : kind]}
         </p>
       </Lab>
+      <Heading>{c.cameras.insideTitle}</Heading>
+      <div className="grid gap-5 md:grid-cols-2">
+        {[
+          { view: cameras[1].views[2], text: c.cameras.insideMirror },
+          { view: cameras[2].views[0], text: c.cameras.insideSensor },
+        ].map(({ view, text }) => (
+          <figure key={view.photo}>
+            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-gray-200 bg-white dark:border-gray-800">
+              <Image src={view.photo} alt={text} fill sizes="(max-width: 768px) 100vw, 40vw" quality={80} className="object-cover" />
+            </div>
+            <figcaption>
+              <p className="mt-3 leading-relaxed">{text}</p>
+              <Credit view={view} c={c} className="mt-1 text-gray-600 dark:text-gray-400" />
+            </figcaption>
+          </figure>
+        ))}
+      </div>
       <Heading>{b.compareTitle}</Heading>
       <table className="w-full table-fixed text-start">
         <thead>
@@ -389,19 +410,28 @@ function Controls({ c }: Props) {
           </GlowCard>
         ))}
       </div>
-      <Heading>{k.buttonsTitle}</Heading>
+      <Heading>{c.cameras.title}</Heading>
+      <RealCameras c={c} />
+      <details className="group mt-6 border-y border-gray-200 dark:border-gray-800">
+        <summary className="flex min-h-12 cursor-pointer items-center py-3 font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-current">
+          {c.cameras.allButtons}
+          <ChevronDown className="ms-auto h-5 w-5 transition-transform group-open:rotate-180" />
+        </summary>
+        <div className="pb-5">
       <div className="space-y-5">
-        {k.buttons.map((side) => (
-          <div key={side.name}>
-            <h4 className="font-bold">{side.name}</h4>
-            <ul className="mt-2 flex flex-wrap gap-2">
-              {side.items.map((x) => (
-                <li key={x} className="rounded-full border border-gray-300 px-3.5 py-1.5 text-sm dark:border-gray-700"><bdi>{x}</bdi></li>
-              ))}
-            </ul>
+            {k.buttons.map((side) => (
+              <div key={side.name}>
+                <h4 className="font-bold">{side.name}</h4>
+                <ul className="mt-2 flex flex-wrap gap-2">
+                  {side.items.map((x) => (
+                    <li key={x} className="rounded-full border border-gray-300 px-3.5 py-1.5 text-sm dark:border-gray-700"><bdi>{x}</bdi></li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
+        </div>
+      </details>
       <Link href="/3d-camera" className={`${pill.solid} mt-6`}>
         {k.buttonsLink}
         <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" />
@@ -472,20 +502,106 @@ function Editing({ c }: Props) {
         </div>
       </Lab>
       <Heading>{e.stepsTitle}</Heading>
-      <ol className="grid gap-x-10 md:grid-cols-2">
-        {e.steps.map((s, i) => (
-          <li key={s.name} className="grid grid-cols-[2.5rem_1fr] border-t border-gray-200 py-5 dark:border-gray-800">
-            <span className="font-display text-2xl font-extrabold leading-none">{i + 1}</span>
-            <div>
-              <h4 className="font-bold">{s.name}</h4>
-              <p className="mt-1 leading-relaxed text-gray-700 dark:text-gray-300">{s.text}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
+      <Steps items={e.steps} />
       <p className="mt-4 leading-relaxed">
         <strong>{e.softwareTitle}</strong> : <bdi>{e.software.join(", ")}</bdi>.
       </p>
+    </>
+  )
+}
+
+const series = [6, 3, 5, 4].map((n) => `/images/karting-0${n}.jpg`)
+
+function Software({ c }: Props) {
+  const s = c.software
+  const [adjust, setAdjust] = useState<Adjustments>({ ...neutral, contrast: 15, warmth: 40, exposure: -15 })
+  const [sync, setSync] = useState(false)
+  const [visible, setVisible] = useState([true, true, true, true])
+  const [opacity, setOpacity] = useState([1, 1, 1, 1])
+  const [active, setActive] = useState(1)
+  const [spread, setSpread] = useState(80)
+  return (
+    <>
+      <div className="mb-10 grid gap-4 md:grid-cols-2">
+        {s.which.map((x) => (
+          <GlowCard key={x.name} className="p-6">
+            <h3 className="font-display text-2xl font-extrabold tracking-tight"><bdi>{x.name}</bdi></h3>
+            <p className="mt-2 leading-relaxed text-gray-700 dark:text-gray-300">{x.text}</p>
+          </GlowCard>
+        ))}
+      </div>
+
+      <Lab
+        ratio="aspect-[3/2]"
+        scene={
+          <div className="absolute inset-0 grid grid-cols-2 gap-1 bg-black">
+            {series.map((src, i) => (
+              <div key={src} className="relative overflow-hidden">
+                <RetouchCanvas src={src} theme="none" adjust={i === 0 || sync ? adjust : neutral} width={600} height={400} label={`${c.editing.photo} ${i + 1}`} className="absolute inset-0 h-full w-full object-cover" />
+                {i === 0 && <span className="absolute bottom-3 start-3 rounded-full bg-white px-3 py-1 text-sm font-semibold text-black">{s.reference}</span>}
+              </div>
+            ))}
+          </div>
+        }
+      >
+        <div className="grid gap-x-10 gap-y-5 md:grid-cols-2">
+          <div>
+            <h3 className="text-xl font-bold">{s.lrTitle}</h3>
+            <p className="mb-4 mt-2 leading-relaxed text-gray-300">{s.lrText}</p>
+            <Switch label={s.sync} on={sync} onChange={setSync} />
+          </div>
+          <div>
+            {(["exposure", "contrast", "warmth", "saturation"] as const).map((key) => (
+              <Slider key={key} label={c.editing.sliders[key]} display={`${adjust[key] > 0 ? "+" : ""}${adjust[key]}`} min={-100} max={100} step={5} value={adjust[key]} onChange={(v) => setAdjust({ ...adjust, [key]: v })} />
+            ))}
+          </div>
+        </div>
+      </Lab>
+      <Heading>{s.lrPanels}</Heading>
+      <Notes items={s.panels} />
+
+      <h3 className="font-display mb-5 mt-14 text-2xl font-extrabold leading-tight tracking-tight md:text-3xl rtl:leading-snug">{s.psTitle}</h3>
+      <Lab scene={<LayersScene visible={visible} active={active} opacity={opacity} spread={spread / 100} label={s.psTitle} fallback={c.no3D} />}>
+        <div className="grid gap-x-10 gap-y-6 md:grid-cols-2">
+          <div>
+            <p className="mb-4 leading-relaxed text-gray-300">{s.psText}</p>
+            <Slider label={s.spread} min={0} max={100} value={spread} onChange={setSpread} />
+            <Slider label={s.opacity} display={`${Math.round(opacity[active] * 100)} %`} min={0} max={100} step={5} value={Math.round(opacity[active] * 100)} onChange={(v) => setOpacity(opacity.map((o, i) => (i === active ? v / 100 : o)))} />
+            <p aria-live="polite" className="min-h-12 leading-relaxed text-gray-200">{s.layers[active].text}</p>
+          </div>
+          {/* Comme dans Photoshop, le calque du dessus est en haut de la liste. */}
+          <ul className="flex flex-col-reverse justify-end gap-2">
+            {s.layers.map((layer, i) => (
+              <li key={layer.name} className={cn("flex items-center rounded-xl border", i === active ? "border-white" : "border-white/25")}>
+                <button
+                  type="button"
+                  aria-label={`${visible[i] ? s.hide : s.show} : ${layer.name}`}
+                  aria-pressed={visible[i]}
+                  onClick={() => setVisible(visible.map((v, k) => (k === i ? !v : v)))}
+                  className="grid h-12 w-12 shrink-0 place-items-center rounded-s-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+                >
+                  {visible[i] ? <Eye className="h-5 w-5" /> : <EyeOff className="h-5 w-5 text-gray-400" />}
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={i === active}
+                  onClick={() => setActive(i)}
+                  className={cn("min-h-12 flex-1 rounded-e-xl px-3 text-start font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-white", i === active && "bg-white text-black", !visible[i] && i !== active && "text-gray-400")}
+                >
+                  {layer.name}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Lab>
+      <Heading>{s.psTools}</Heading>
+      <p className="-mt-3 mb-5 text-gray-600 dark:text-gray-400">{s.macNote}</p>
+      <Notes items={s.tools} shortcut={s.shortcut} />
+      <Heading>{s.flowTitle}</Heading>
+      <Steps items={s.flow} />
+      <Heading>{s.formatsTitle}</Heading>
+      <Notes items={s.formats} />
     </>
   )
 }
@@ -527,14 +643,70 @@ function Product({ c }: Props) {
 function Cinema({ c }: Props) {
   const k = c.cinema
   const [fps, setFps] = useState(4)
+  const [shot, setShot] = useState(1)
+  const [angle, setAngle] = useState(0)
+  const [move, setMove] = useState(0)
+  const [lights, setLights] = useState([true, true, true])
+  const [grid, setGrid] = useState(false)
+  const groups = [
+    { title: k.shotTitle, list: k.shots, value: shot, set: setShot },
+    { title: k.moveTitle, list: k.moves, value: move, set: setMove },
+    { title: k.angleTitle, list: k.angles, value: angle, set: setAngle },
+  ]
   return (
     <>
-      <Lab scene={<ZoetropeScene fps={fps} label={k.title} fallback={c.no3D} />}>
-        <div className="grid items-center gap-x-10 gap-y-3 md:grid-cols-2">
-          <Slider label={k.speed} display={`${fps}`} min={1} max={30} value={fps} onChange={setFps} />
-          <p aria-live="polite" className="min-h-14 text-lg leading-relaxed text-gray-200">{fps < 9 ? k.slow : fps < 21 ? k.fluid : k.film}</p>
+      <Lab
+        ratio="aspect-[3/2] md:aspect-[2/1]"
+        scene={
+          <>
+            <CinemaScene shot={shot} angle={angle} move={move} lights={lights} label={`${k.shots[shot].name}, ${k.angles[angle].name}, ${k.moves[move].name}`} fallback={c.no3D} />
+            {grid && (
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+                <span className="absolute inset-x-0 top-1/3 h-1/3 border-y border-white/60" />
+                <span className="absolute inset-y-0 left-1/3 w-1/3 border-x border-white/60" />
+              </div>
+            )}
+          </>
+        }
+      >
+        <h3 className="text-xl font-bold">{k.setTitle}</h3>
+        <p className="mb-6 mt-2 max-w-3xl leading-relaxed text-gray-300">{k.setText}</p>
+        <div className="grid gap-x-10 gap-y-7 md:grid-cols-2">
+          {groups.map((g) => (
+            <div key={g.title}>
+              <h4 className="mb-2 font-semibold">{g.title}</h4>
+              <Choice label={g.title} options={g.list.map((x) => x.name)} value={g.value} onChange={g.set} />
+              <p aria-live="polite" className="mt-2.5 min-h-12 leading-relaxed text-gray-300">{g.list[g.value].text}</p>
+            </div>
+          ))}
+          <div>
+            <h4 className="mb-2 font-semibold">{k.lightTitle}</h4>
+            <ul className="space-y-2">
+              {k.lights.map((x, i) => (
+                <li key={x.name}>
+                  <Switch label={x.name} on={lights[i]} onChange={(on) => setLights(lights.map((l, n) => (n === i ? on : l)))} />
+                  <p className="leading-relaxed text-gray-300">{x.text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <div className="mt-6 border-t border-white/15 pt-4">
+          <Switch label={k.grid} on={grid} onChange={setGrid} />
         </div>
       </Lab>
+      <Heading>{k.filmingTitle}</Heading>
+      <Notes items={k.filming} />
+      <Heading>{k.workTitle}</Heading>
+      <Steps items={k.work} />
+      <div className="mt-12">
+        <Lab scene={<ZoetropeScene fps={fps} label={k.title} fallback={c.no3D} />}>
+          <div className="grid items-center gap-x-10 gap-y-3 md:grid-cols-2">
+            <Slider label={k.speed} display={`${fps}`} min={1} max={30} value={fps} onChange={setFps} />
+            <p aria-live="polite" className="min-h-14 text-lg leading-relaxed text-gray-200">{fps < 9 ? k.slow : fps < 21 ? k.fluid : k.film}</p>
+          </div>
+        </Lab>
+      </div>
       <Heading>{k.timelineTitle}</Heading>
       <FilmStrip items={k.timeline} label={k.timelineTitle} />
       <GlowCard className="mt-12 grid items-center gap-6 p-6 md:grid-cols-[1fr_auto] md:p-10">
@@ -556,6 +728,7 @@ export const chapters: Record<ChapterId, ComponentType<Props>> = {
   bodies: Bodies,
   controls: Controls,
   editing: Editing,
+  software: Software,
   product: Product,
   cinema: Cinema,
 }

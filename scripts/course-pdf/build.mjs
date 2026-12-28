@@ -9,6 +9,7 @@ import { createRequire } from "node:module"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import sharp from "sharp"
+import { cameras } from "../../lib/course/cameras.ts"
 import fr from "../../lib/course/fr.ts"
 
 const { chromium } = createRequire(import.meta.url)("playwright")
@@ -57,6 +58,9 @@ function iris(aperture, size = 24) {
   const blades = Array.from({ length: 6 }, (_, i) => `<path d="M${at(r, i * 60)}L${at(r, i * 60 + 60)}L${at(100, i * 60 + reach)}A100 100 0 0 0 ${at(100, i * 60 + reach - 60)}Z" fill="#111" stroke="#999" stroke-width="2"/>`).join("")
   return `<svg viewBox="-104 -104 208 208" style="width:${size}mm;height:${size}mm"><circle r="101" fill="#fff" stroke="#111" stroke-width="3"/>${blades}</svg>`
 }
+
+const real = (view, w, h) => image(`public${view.photo}`, w, h, { position: "centre" })
+const credit = (view) => `<span class="credit">Photo : ${view.credit.author}, Wikimedia Commons, ${view.credit.license}</span>`
 
 // ————— Pages —————
 
@@ -167,7 +171,7 @@ page(
   `<h1 class="small">${b.compareTitle}</h1>
    <table><thead><tr><th></th><th>${b.reflex}</th><th>${b.hybrid}</th></tr></thead><tbody>
    ${b.compare.map((r) => `<tr><th>${r.name}</th><td>${esc(r.reflex)}</td><td>${esc(r.hybrid)}</td></tr>`).join("")}</tbody></table>
-   <p class="big">${esc(b.conclusion)}</p><div class="bottom">${photo("mains", 178, 80, { position: "centre" })}</div>`,
+   <p class="big">${esc(b.conclusion)}</p><div class="two shots bottom">${[[cameras[1].views[2], fr.cameras.insideMirror], [cameras[2].views[0], fr.cameras.insideSensor]].map(([v, t]) => `<figure>${real(v, 86, 64.5)}<figcaption><span>${esc(t)}</span>${credit(v)}</figcaption></figure>`).join("")}</div>`,
 )
 
 const k = fr.controls
@@ -184,6 +188,21 @@ page(
    <div class="bottom">${club("reflex-club.webp", 178, 92, { position: "centre" })}</div>`,
 )
 
+for (const { brand, views } of cameras) {
+  page(
+    `<h1 class="small">${brand}</h1><div class="cameras">${views
+      .map(
+        (v) => `<div class="camera"><div class="pins">${real(v, 92, 69)}${v.parts.map((x, i) => `<i style="left:${x.x}%;top:${x.y}%">${i + 1}</i>`).join("")}</div>
+      <div><h3>${v.model}, ${fr.cameras[v.view].toLowerCase()}</h3><ol>${v.parts.map((x) => `<li>${esc(fr.cameras.parts[x.id].name)}</li>`).join("")}</ol></div>${credit(v)}</div>`,
+      )
+      .join("")}</div>`,
+  )
+}
+page(
+  `<h1 class="small">À quoi sert chaque pièce</h1>
+   <dl class="glossary">${Object.values(fr.cameras.parts).map((x) => `<div><dt>${esc(x.name)}</dt><dd>${esc(x.text)}</dd></div>`).join("")}</dl>`,
+)
+
 const d = fr.editing
 page(
   `${head(d.title, "L'édition améliore, corrige et transforme une image après la prise de vue. Six étapes, toujours dans le même ordre.")}
@@ -194,6 +213,29 @@ page(
 page(
   `<h1 class="small">${esc(d.themesTitle)}</h1><p class="lead">La même photo, douze façons de la traiter.</p>
    <div class="three themes">${Object.values(d.themes).map((t, i) => figure(shot(`theme-${i}`, 56, 31), t.name, t.text)).join("")}</div>`,
+)
+
+const w = fr.software
+page(
+  `${head(w.title, w.lead)}
+   <div class="two">${w.which.map((x) => `<div><h3>${x.name}</h3><p>${esc(x.text)}</p></div>`).join("")}</div>
+   <h2>${esc(w.lrTitle)}</h2>
+   <div class="case">${shot("serie", 80, 53)}<p>${esc(w.lrText)}</p></div>
+   <div class="notes">${w.panels.map((x) => `<div><b>${esc(x.name)}</b><p>${esc(x.text)}</p></div>`).join("")}</div>`,
+  { chapter: "software" },
+)
+page(
+  `<h1 class="small">${esc(w.psTitle)}</h1>
+   <div class="two shots">${figure(shot("calques-ecartes", 86, 52), "", "Les quatre calques, écartés.")}${figure(shot("calques-reunis", 86, 52), "", "Le résultat, vu de face.")}</div>
+   <div class="notes">${w.layers.map((x) => `<div><b>${esc(x.name)}</b><p>${esc(x.text)}</p></div>`).join("")}</div>
+   <h2>${w.psTools}</h2>
+   <div class="notes">${w.tools.map((x) => `<div><b>${esc(x.name)}${x.key ? `<kbd>${x.key}</kbd>` : ""}</b><p>${esc(x.text)}</p></div>`).join("")}</div>
+   <p class="note">${w.macNote}</p>`,
+)
+page(
+  `<h1 class="small">${w.flowTitle}</h1>
+   <ol class="steps">${w.flow.map((x) => `<li><div><h3>${x.name}</h3><p>${esc(x.text)}</p></div></li>`).join("")}</ol>
+   <h2>${w.formatsTitle}</h2>${rows(w.formats)}`,
 )
 
 const p = fr.product
@@ -216,6 +258,22 @@ page(
    <div class="three rates">${[["4", c.slow], ["12", c.fluid], ["24", c.film.replace(/^24 images par seconde, l/, "L")]].map(([n, t]) => `<div><b>${n} <small>images/s</small></b><p>${esc(t)}</p></div>`).join("")}</div>
    <ol class="time short">${c.timeline.map((x) => `<li><b>${x.date}</b><p>${esc(x.text)}</p></li>`).join("")}</ol>`,
   { dark: true, chapter: "cinema" },
+)
+page(
+  `<h1 class="small">${c.shotTitle}</h1><p class="lead">Du décor au détail : plus la caméra est proche, plus on entre dans l'émotion.</p>
+   <div class="two plans">${c.shots.map((x, i) => figure(shot(`plan-${i}`, 86, 43), x.name, x.text)).join("")}</div>`,
+)
+page(
+  `<h1 class="small">${c.angleTitle} et mouvement</h1>
+   <div class="four plans">${c.angles.map((x, i) => figure(shot(`angle-${i}`, 42, 32), x.name, x.text)).join("")}</div>
+   <h2>${c.moveTitle}</h2>${rows(c.moves)}
+   <h2>${c.lightTitle}</h2>
+   <div class="three plans">${["Principale seule", "Principale et débouchage", "Les trois ensemble"].map((n, i) => figure(shot(`lumiere-${i + 1}`, 56, 31), n, c.lights[i].text)).join("")}</div>`,
+)
+page(
+  `<h1 class="small">${c.filmingTitle}</h1>${rows(c.filming)}
+   <h1 class="small second">${c.workTitle}</h1>
+   <ol class="steps">${c.work.map((x) => `<li><div><h3>${esc(x.name)}</h3><p>${esc(x.text)}</p></div></li>`).join("")}</ol>`,
 )
 page(
   `<div class="end"><div><h1>À vous de photographier</h1><p class="big">${esc(c.end)}</p></div>
@@ -280,6 +338,12 @@ table { width: 100%; border-collapse: collapse; margin-bottom: 9mm } th, td { te
 .rates { margin-top: 6mm } .rates b { font-size: 28pt } .rates small { font: 500 10.5pt Inter; letter-spacing: 0 }
 .end { flex: 1; display: flex; flex-direction: column; justify-content: space-between } .end h1 { font-size: 46pt }
 .card { display: grid; grid-template-columns: 52mm 1fr; gap: 9mm; align-items: center; padding-top: 10mm; border-top: .3mm solid #555 } .qr svg { display: block; width: 52mm; border-radius: 2mm } .card p { margin-top: 2.5mm } .card h3 { font-size: 18pt }
+.credit { display: block; margin-top: 1mm; font-size: 8pt; color: #555 }
+.cameras { flex: 1; display: flex; flex-direction: column; justify-content: space-between } .camera { display: grid; grid-template-columns: 92mm 1fr; gap: 0 8mm } .camera .credit { grid-column: 1 / -1 } .camera ol { padding-left: 6mm; font-size: 10pt; line-height: 1.32 } .camera li { margin-bottom: .6mm; padding-left: 1mm } .camera li::marker { font-weight: 700 }
+.pins { position: relative } .pins img { border: .3mm solid #ccc } .pins i { position: absolute; transform: translate(-50%, -50%); width: 5mm; height: 5mm; border: .4mm solid #000; border-radius: 50%; background: #fff; font: 700 7.5pt/4.2mm Inter; text-align: center }
+.glossary { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 1.2mm 9mm; align-content: space-between } .glossary dt { font-size: 9.5pt; line-height: 1.3 } .glossary dd { font-size: 8.6pt; line-height: 1.3; color: #333 }
+.notes { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8mm; margin-top: 4mm } .notes > div { padding: 2.2mm 0; border-top: .3mm solid #ccc } .notes b { display: flex; justify-content: space-between } .notes p { font-size: 10pt; line-height: 1.4 } kbd { font: 600 8.5pt Inter; border: .25mm solid #888; border-radius: 1mm; padding: .2mm 1.6mm }
+.plans { row-gap: 6mm } h1.second { margin-top: 12mm }
 `
 
 const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>${fr.title}</title><style>${css}</style></head><body>${pages
