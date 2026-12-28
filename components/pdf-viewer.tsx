@@ -206,7 +206,7 @@ export default function PDFViewer({
       {isLoading && (
         <div className="absolute inset-0 flex items-center justify-center bg-gray-100 dark:bg-gray-900 z-20">
           <div className="flex flex-col items-center gap-4">
-            <Loader2 className="h-12 w-12 text-amber-600 dark:text-amber-400 animate-spin" />
+            <Loader2 className="h-12 w-12 text-gray-500 animate-spin" />
             <p className="text-gray-800 dark:text-gray-200 font-semibold">
               {getTranslation(currentLang, "pdf.loading")}
             </p>

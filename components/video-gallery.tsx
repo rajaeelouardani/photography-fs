@@ -1,14 +1,17 @@
 "use client"
 
-import { useState } from "react"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
+import { useRef, useState } from "react"
 import { Play } from "lucide-react"
-import { Dialog, DialogContent } from "@/components/ui/dialog"
+import FilterTabs from "@/components/filter-tabs"
+import Tilt from "@/components/tilt"
 import { useLanguage } from "@/contexts/language-context"
+import { cn } from "@/lib/utils"
+
+type Category = "events" | "workshop" | "projects"
+type Video = { id: number; title: string; category: Category; videoId: string; description: string }
 
 // Vidéos organisées par catégorie
-const videoItems = [
+const videoItems: Video[] = [
   // Catégorie Événements
   {
     id: 1,
@@ -59,97 +62,116 @@ const videoItems = [
   },
 ]
 
-export default function VideoGallery({ categories }) {
+const filters = ["all", "events", "workshop", "projects"] as const
+
+/** YouTube répond par une vignette de 120 px quand la grande taille n'existe pas. */
+function Thumbnail({ videoId, large }: { videoId: string; large?: boolean }) {
+  const small = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`
+  return (
+    <img
+      src={large ? `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg` : small}
+      alt=""
+      onLoad={(e) => {
+        if (large && e.currentTarget.naturalWidth <= 120) e.currentTarget.src = small
+      }}
+      className="absolute inset-0 h-full w-full object-cover"
+    />
+  )
+}
+
+/** Un grand écran, et la liste des vidéos à côté. */
+export default function VideoGallery() {
   const { t } = useLanguage()
-  const [activeCategory, setActiveCategory] = useState("all")
-  const [selectedVideo, setSelectedVideo] = useState(null)
+  const [category, setCategory] = useState<(typeof filters)[number]>("all")
+  const [current, setCurrent] = useState(videoItems[0])
+  const [playing, setPlaying] = useState(false)
+  const screen = useRef<HTMLDivElement>(null)
+  const of = (key: (typeof filters)[number]) => videoItems.filter((v) => key === "all" || v.category === key)
 
-  const filteredItems =
-    activeCategory === "all" ? videoItems : videoItems.filter((item) => item.category === activeCategory)
-
-  // Fonction pour générer la miniature YouTube
-  const getYouTubeThumbnail = (videoId) => {
-    return `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`
+  const play = (video: Video) => {
+    setCurrent(video)
+    setPlaying(true)
+    // Sur téléphone, la liste est sous l'écran : il faut y remonter.
+    const top = screen.current?.getBoundingClientRect().top ?? 0
+    if (top < 80) screen.current?.scrollIntoView({ block: "start" })
   }
 
   return (
     <div>
-      {/* Category filters */}
-      <div className="flex flex-wrap justify-center gap-2 mb-8">
-        {categories.map((category) => (
-          <Button
-            key={category.id}
-            variant={activeCategory === category.id ? "default" : "outline"}
-            onClick={() => setActiveCategory(category.id)}
-            className="mb-2"
-          >
-            {category.name}
-          </Button>
-        ))}
-      </div>
+      <FilterTabs
+        label={t("videos.title")}
+        active={category}
+        onChange={(key) => {
+          setCategory(key)
+          if (!playing) setCurrent(of(key)[0])
+        }}
+        tabs={filters.map((key) => ({ key, label: t(`videos.${key}`), count: of(key).length }))}
+      />
 
-      {/* Video grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {filteredItems.map((item) => (
-          <Card key={item.id} className="overflow-hidden flex flex-col h-full bg-white dark:bg-gray-900 border-gray-200 dark:border-gray-700">
-            <div className="relative aspect-video cursor-pointer group" onClick={() => setSelectedVideo(item)}>
-              <img
-                src={getYouTubeThumbnail(item.videoId) || "/placeholder.svg"}
-                alt={item.title}
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity">
-                <div className="rounded-full bg-primary/90  p-4">
-                  <Play className="h-8 w-8 text-white" />
-                </div>
-              </div>
-            </div>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-lg text-gray-900 dark:text-gray-100">{item.title}</CardTitle>
-            </CardHeader>
-            <CardContent className="pb-2 pt-0 flex-grow">
-              <p className="text-muted-foreground dark:text-gray-400">{item.description}</p>
-            </CardContent>
-            <CardFooter className="pt-0">
-              <Button variant="outline" className="w-full border-gray-300 dark:border-gray-700" onClick={() => setSelectedVideo(item)}>
-                {t("videos.watchVideo")}
-              </Button>
-            </CardFooter>
-          </Card>
-        ))}
-      </div>
-
-      {/* Empty state */}
-      {filteredItems.length === 0 && (
-        <div className="text-center py-12">
-          <p className="text-lg text-gray-700 dark:text-gray-300">{t("videos.noVideosFound")}</p>
-        </div>
-      )}
-
-      {/* Video dialog */}
-      <Dialog open={!!selectedVideo} onOpenChange={(open) => !open && setSelectedVideo(null)}>
-        <DialogContent className="max-w-4xl p-0 bg-white dark:bg-gray-900 border-gray-200 dark:border-gray-700">
-          {selectedVideo && (
-            <div>
-              <div className="aspect-video w-full">
+      <div className="mt-8 grid gap-8 lg:grid-cols-[1.75fr_1fr] lg:gap-10">
+        <div ref={screen} className="scroll-mt-24">
+          <Tilt amount={playing ? 0 : 6}>
+            <div key={current.id} className="flip-in relative aspect-video overflow-hidden rounded-2xl bg-black ring-1 ring-white/10">
+              {playing ? (
                 <iframe
-                  width="100%"
-                  height="100%"
-                  src={`https://www.youtube.com/embed/${selectedVideo.videoId}`}
-                  title={selectedVideo.title}
-                  frameBorder="0"
+                  src={`https://www.youtube.com/embed/${current.videoId}?autoplay=1`}
+                  title={current.title}
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
-                ></iframe>
-              </div>
-              <div className="p-4">
-                <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100">{selectedVideo.title}</h2>
-                <p className="text-muted-foreground dark:text-gray-400">{selectedVideo.description}</p>
-              </div>
+                  className="absolute inset-0 h-full w-full border-0"
+                />
+              ) : (
+                <button
+                  type="button"
+                  aria-label={`${t("videos.watchVideo")} : ${current.title}`}
+                  onClick={() => setPlaying(true)}
+                  className="group absolute inset-0 grid place-items-center focus-visible:outline focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-white"
+                >
+                  <Thumbnail videoId={current.videoId} large />
+                  <span className="absolute inset-0 bg-black/25 transition group-hover:bg-black/10" />
+                  <span className="relative grid h-20 w-20 place-items-center rounded-full bg-white text-black transition duration-300 group-hover:scale-110 md:h-24 md:w-24">
+                    <Play className="ms-1 h-8 w-8 fill-current rtl:me-1 rtl:ms-0" />
+                  </span>
+                </button>
+              )}
             </div>
-          )}
-        </DialogContent>
-      </Dialog>
+          </Tilt>
+          <h2 dir="auto" className="font-display mt-6 text-2xl font-extrabold leading-tight tracking-tight md:text-4xl">{current.title}</h2>
+          <p dir="auto" className="mt-3 max-w-2xl text-lg leading-relaxed text-gray-700 dark:text-gray-300">{current.description}</p>
+        </div>
+
+        <ul className="space-y-2">
+          {of(category).map((video) => {
+            const on = video.id === current.id
+            return (
+              <li key={video.id}>
+                <button
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => play(video)}
+                  className={cn(
+                    "group flex w-full items-center gap-4 rounded-xl p-2 text-start transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-current",
+                    on ? "bg-black text-white dark:bg-white dark:text-black" : "hover:bg-gray-100 dark:hover:bg-gray-900",
+                  )}
+                >
+                  <span className="relative aspect-video w-32 shrink-0 overflow-hidden rounded-lg bg-gray-800">
+                    <Thumbnail videoId={video.videoId} />
+                    <span className="absolute inset-0 grid place-items-center bg-black/25 text-white">
+                      <Play className="h-5 w-5 fill-current" />
+                    </span>
+                  </span>
+                  <span>
+                    <span className="block font-bold leading-snug"><bdi>{video.title}</bdi></span>
+                    <span className={cn("mt-1 block text-sm", on ? "opacity-80" : "text-gray-600 dark:text-gray-400")}>
+                      {t(`videos.${video.category}`)}
+                    </span>
+                  </span>
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+      </div>
     </div>
   )
 }

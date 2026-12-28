@@ -8,7 +8,9 @@ import { useLanguage } from "@/contexts/language-context"
 
 const WHATSAPP_NUMBER = "212652226366"
 
-export default function JoinForm() {
+type CardFields = { firstName: string; lastName: string; field: string }
+
+export default function JoinForm({ onEdit }: { onEdit?: (fields: CardFields) => void }) {
   const { t } = useLanguage()
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -34,8 +36,14 @@ export default function JoinForm() {
     window.open(url, "_blank", "noopener,noreferrer")
   }
 
+  const handleChange = (e: React.FormEvent<HTMLFormElement>) => {
+    const data = new FormData(e.currentTarget)
+    const read = (name: string) => String(data.get(name) || "").trim()
+    onEdit?.({ firstName: read("firstName"), lastName: read("lastName"), field: read("field") })
+  }
+
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+    <form onSubmit={handleSubmit} onChange={handleChange} className="space-y-6">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <div className="space-y-2">
           <Label htmlFor="lastName" className="text-gray-900 dark:text-white">{t("join.lastName")}</Label>
@@ -45,7 +53,7 @@ export default function JoinForm() {
             required
             autoComplete="family-name"
             placeholder={t("join.lastName")}
-            className="bg-background dark:bg-gray-900 text-gray-900 dark:text-white border-gray-300 dark:border-gray-700"
+            className="h-12 rounded-xl border-gray-300 bg-white text-base text-gray-900 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
           />
         </div>
         <div className="space-y-2">
@@ -56,7 +64,7 @@ export default function JoinForm() {
             required
             autoComplete="given-name"
             placeholder={t("join.firstName")}
-            className="bg-background dark:bg-gray-900 text-gray-900 dark:text-white border-gray-300 dark:border-gray-700"
+            className="h-12 rounded-xl border-gray-300 bg-white text-base text-gray-900 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
           />
         </div>
       </div>
@@ -68,7 +76,7 @@ export default function JoinForm() {
           name="field"
           required
           placeholder={t("join.field")}
-          className="bg-background dark:bg-gray-900 text-gray-900 dark:text-white border-gray-300 dark:border-gray-700"
+          className="h-12 rounded-xl border-gray-300 bg-white text-base text-gray-900 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
         />
       </div>
 
@@ -81,7 +89,7 @@ export default function JoinForm() {
           required
           autoComplete="email"
           placeholder="prenom.nom@edu.umi.ac.ma"
-          className="bg-background dark:bg-gray-900 text-gray-900 dark:text-white border-gray-300 dark:border-gray-700"
+          className="h-12 rounded-xl border-gray-300 bg-white text-base text-gray-900 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
         />
       </div>
 
@@ -92,11 +100,11 @@ export default function JoinForm() {
           name="massar"
           required
           placeholder="G123456789"
-          className="bg-background dark:bg-gray-900 text-gray-900 dark:text-white border-gray-300 dark:border-gray-700"
+          className="h-12 rounded-xl border-gray-300 bg-white text-base text-gray-900 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
         />
       </div>
 
-      <Button type="submit" className="w-full ">
+      <Button type="submit" className="min-h-12 w-full rounded-full text-base font-semibold">
         {t("join.submit")}
       </Button>
       <p className="text-sm text-gray-600 dark:text-gray-400">{t("join.note")}</p>

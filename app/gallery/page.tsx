@@ -9,7 +9,7 @@ export default function GalleryPage() {
 
   return (
     <div className="bg-white pb-16 dark:bg-gray-950">
-      <PageTitle title={t("gallery.title")} subtitle={t("gallery.subtitle")} />
+      <PageTitle title={t("gallery.title")} subtitle={t("gallery.subtitle")} shape="frames" />
       <GalleryGrid />
     </div>
   )

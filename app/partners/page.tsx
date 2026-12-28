@@ -1,14 +1,16 @@
 "use client"
 
 import Image from "next/image"
-import Link from "next/link"
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { ExternalLink } from "lucide-react"
-import { useLanguage } from "@/contexts/language-context"
+import { ArrowUpRight } from "lucide-react"
+import GlowCard from "@/components/glow-card"
+import LogoRing from "@/components/logo-ring"
 import PageTitle from "@/components/page-title"
+import { useLanguage } from "@/contexts/language-context"
+import { cn } from "@/lib/utils"
 
-const partners = [
+type Partner = { id: number; name: string; description: string; logo: string; website?: string; type: string; dark?: boolean }
+
+const partners: Partner[] = [
   {
     id: 1,
     name: "Université Moulay Ismail",
@@ -33,7 +35,6 @@ const partners = [
     description:
       "Le Tech Business Hub (TBH) est un espace dédié à l'innovation et à l'entrepreneuriat technologique au sein de l'Université Moulay Ismail. Il soutient les étudiants et les jeunes entrepreneurs dans le développement de projets technologiques, en leur fournissant des ressources, des formations, des événements et un réseau de mentors. Le TBH vise à favoriser l'émergence de nouvelles startups technologiques et à renforcer les compétences des étudiants dans le domaine du business et de la technologie.",
     logo: "/images/tbh-logo.png",
-    website: "#",
     type: "Incubateur d'innovation",
   },
   {
@@ -107,6 +108,7 @@ const partners = [
     logo: "/images/it-blaan-logo.png",
     website: "https://www.itblaaan.com/fr",
     type: "Agence digitale",
+    dark: true,
   },
 ]
 
@@ -114,44 +116,41 @@ export default function PartnersPage() {
   const { t } = useLanguage()
 
   return (
-    <>
-      <PageTitle title={t("partners.title")} subtitle={t("partners.subtitle")} />
-      <div className="container mx-auto py-12 px-4 bg-white dark:bg-gray-900">
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+    <div className="bg-white text-gray-950 dark:bg-gray-950 dark:text-white">
+      <PageTitle title={t("partners.title")} subtitle={t("partners.subtitle")} shape="globe" />
+      <div className="bg-black pb-10">
+        <LogoRing logos={partners} />
+      </div>
+      <ul className="mx-auto max-w-7xl gap-5 px-5 py-12 sm:columns-2 md:px-8 md:py-20 lg:columns-3">
         {partners.map((partner) => (
-          <Card key={partner.id} className="flex flex-col h-full bg-white dark:bg-gray-900 border-gray-200 dark:border-gray-700">
-            <CardHeader className="pb-4">
-              <div className="flex justify-center mb-4">
-                <div
-                  className={`relative h-24 w-24 overflow-hidden rounded-full bg-muted dark:bg-gray-800 ${
-                    partner.name === "IT Blaan" ? "bg-black dark:bg-black" : ""
-                  }`}
-                >
-                  <Image
-                    src={partner.logo || "/placeholder.svg"}
-                    alt={`Logo ${partner.name}`}
-                    fill
-                    className="object-contain p-2"
-                  />
+          <li key={partner.id} className="mb-5 break-inside-avoid">
+            <GlowCard className="p-5 sm:p-6">
+              <div className="flex items-center gap-4 sm:block">
+                <div className={cn("relative h-16 w-24 shrink-0 sm:h-20 sm:w-36 overflow-hidden rounded-xl border border-gray-200 dark:border-gray-700", partner.dark ? "bg-black" : "bg-white")}>
+                  <Image src={partner.logo} alt="" fill sizes="150px" className="object-contain p-2.5" />
+                </div>
+                <div className="sm:mt-5">
+                  <h2 className="text-xl font-bold leading-snug"><bdi>{partner.name}</bdi></h2>
+                  <p className="mt-1 text-sm font-medium text-gray-600 dark:text-gray-400"><bdi>{partner.type}</bdi></p>
                 </div>
               </div>
-              <CardTitle className="text-center text-gray-900 dark:text-gray-100">{partner.name}</CardTitle>
-              <CardDescription className="text-center text-gray-600 dark:text-gray-400">{partner.type}</CardDescription>
-            </CardHeader>
-            <CardContent className="flex-grow">
-              <p className="text-center text-gray-700 dark:text-gray-300">{partner.description}</p>
-            </CardContent>
-            <CardFooter className="pt-0 flex justify-center">
-              <Button asChild variant="outline" className="border-gray-300 dark:border-gray-700">
-                <Link href={partner.website} target="_blank" rel="noopener noreferrer">
-                  {t("partners.visitSite")} <ExternalLink className="ml-2 h-4 w-4" />
-                </Link>
-              </Button>
-            </CardFooter>
-          </Card>
+              <p dir="auto" className="mt-3 leading-relaxed text-gray-700 dark:text-gray-300">{partner.description}</p>
+              {partner.website && (
+                <a
+                  href={partner.website}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${t("partners.visitSite")} : ${partner.name}`}
+                  className="mt-3 inline-flex min-h-11 items-center gap-1.5 font-semibold underline decoration-gray-400 underline-offset-4 hover:decoration-current"
+                >
+                  {t("partners.visitSite")}
+                  <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" />
+                </a>
+              )}
+            </GlowCard>
+          </li>
         ))}
-      </div>
-      </div>
-    </>
+      </ul>
+    </div>
   )
 }

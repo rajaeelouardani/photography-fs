@@ -199,6 +199,8 @@ export const translations = {
       valueEngagementDesc: "Nous sommes dévoués à notre art, à notre club et à notre communauté universitaire, avec passion et détermination.",
       valuesConclusion: "Ces valeurs ne sont pas simplement des mots pour nous ; elles sont incarnées dans chaque projet que nous entreprenons, chaque image que nous créons et chaque interaction que nous avons. Elles constituent le fondement de notre identité en tant que club et guident notre croissance continue.",
       ourTeam: "Notre équipe",
+      previousMember: "Membre précédent",
+      nextMember: "Membre suivant",
       teamDescription: "Découvrez les membres passionnés qui composent notre équipe et qui contribuent au succès du Photography Club FSM.",
       teamMembers: {
         rajae: {
@@ -1162,6 +1164,8 @@ export const translations = {
       valueEngagementDesc: "نحن مكرسون لفننا ونادينا ومجتمعنا الجامعي، بشغف وتصميم.",
       valuesConclusion: "هذه القيم ليست مجرد كلمات بالنسبة لنا؛ إنها متجسدة في كل مشروع نقوم به، وكل صورة ننشئها، وكل تفاعل لدينا. إنها تشكل أساس هويتنا كنادي وتوجه نمونا المستمر.",
       ourTeam: "فريقنا",
+      previousMember: "العضو السابق",
+      nextMember: "العضو التالي",
       teamDescription: "اكتشف الأعضاء المتحمسين الذين يشكلون فريقنا والذين يساهمون في نجاح نادي التصوير الفوتوغرافي FSM.",
       teamMembers: {
         rajae: {
@@ -1764,6 +1768,8 @@ export const translations = {
       valueEngagementDesc: "We are devoted to our art, our club, and our university community, with passion and determination.",
       valuesConclusion: "These values are not just words for us; they are embodied in every project we undertake, every image we create, and every interaction we have. They form the foundation of our identity as a club and guide our continuous growth.",
       ourTeam: "Our team",
+      previousMember: "Previous member",
+      nextMember: "Next member",
       teamDescription: "Discover the passionate members who make up our team and contribute to the success of the Photography Club FSM.",
       teamMembers: {
         rajae: {

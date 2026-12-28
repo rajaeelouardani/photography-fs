@@ -1,31 +1,39 @@
+import type { ReactNode } from "react"
 import Scramble from "@/components/scramble"
+import WireFigure from "@/components/wire-figure"
+import type { WireShape } from "@/lib/wire-shapes"
 
-/** Bandeau noir des pages intérieures, avec le diaphragme du logo en relief. */
-export default function PageTitle({ title, subtitle }: { title: string; subtitle?: string }) {
-  // Six lames identiques : l'hexagone central et les arêtes prolongées jusqu'au bord.
-  const r = 34
-  const blades = Array.from({ length: 6 }, (_, i) => {
-    const at = (radius: number, deg: number) => {
-      const a = ((deg + i * 60) * Math.PI) / 180
-      return `${(Math.cos(a) * radius).toFixed(2)} ${(Math.sin(a) * radius).toFixed(2)}`
-    }
-    const edge = 100
-    // Point où l'arête prolongée rencontre le bord.
-    const reach = 60 + (Math.acos((r * Math.cos(Math.PI / 6)) / edge) * 180) / Math.PI - 30
-    return `M${at(r, 0)}L${at(r, 60)}L${at(edge, reach)}A${edge} ${edge} 0 0 0 ${at(edge, reach - 60)}Z`
-  })
+/** Ouverture d'une page : faisceaux de lumière, titre, et une forme 3D propre à la page. */
+export default function PageTitle({
+  title,
+  subtitle,
+  shape,
+  children,
+}: {
+  title: string
+  subtitle?: string
+  shape: WireShape
+  children?: ReactNode
+}) {
   return (
     <div className="relative isolate overflow-hidden bg-black text-white">
-      <div className="mx-auto max-w-7xl px-4 py-14 md:px-8 md:py-24">
-        <h1 className="font-display max-w-4xl text-4xl font-extrabold leading-[1.02] tracking-tight md:text-6xl"><Scramble text={title} /></h1>
-        {subtitle && <p className="mt-5 max-w-2xl text-lg leading-relaxed md:max-w-xl md:text-xl"><Scramble text={subtitle} /></p>}
-      </div>
-      <div aria-hidden="true" className="absolute -bottom-24 -end-20 -z-10 h-72 w-72 opacity-60 [perspective:900px] md:-end-6 md:bottom-auto md:top-1/2 md:h-[34rem] md:w-[34rem] md:-translate-y-1/2 md:opacity-100">
-        <svg viewBox="-102 -102 204 204" className="iris-spin h-full w-full">
-          {blades.map((d, i) => (
-            <path key={d} d={d} fill={["#2e2e31", "#28282b", "#212124", "#1b1b1d", "#212124", "#28282b"][i]} stroke="#000000" strokeWidth="1.6" strokeLinejoin="round" />
-          ))}
-        </svg>
+      <div aria-hidden="true" className="page-beams" />
+      <div className="mx-auto grid max-w-7xl items-center px-5 pb-12 pt-10 md:min-h-[27rem] md:grid-cols-[1.3fr_1fr] md:gap-10 md:px-8 md:py-10">
+        <div>
+          <h1 className="font-display text-[clamp(2.5rem,6vw,4.75rem)] font-extrabold leading-[1.02] tracking-tight rtl:leading-[1.3]">
+            <Scramble text={title} />
+          </h1>
+          {subtitle && (
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-gray-300 md:text-xl">
+              <Scramble text={subtitle} />
+            </p>
+          )}
+          {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
+        </div>
+        <WireFigure
+          shape={shape}
+          className="row-start-1 mx-auto -mb-2 -mt-6 max-w-[15rem] md:col-start-2 md:my-0 md:max-w-[27rem]"
+        />
       </div>
     </div>
   )

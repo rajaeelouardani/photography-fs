@@ -1,25 +1,23 @@
 "use client"
 
+import PageTitle from "@/components/page-title"
+import { pill } from "@/components/ui/button-classes"
 import VideoGallery from "@/components/video-gallery"
 import { useLanguage } from "@/contexts/language-context"
-import PageTitle from "@/components/page-title"
 
 export default function VideosPage() {
   const { t } = useLanguage()
 
-  const categories = [
-    { id: "all", name: t("videos.all") },
-    { id: "events", name: t("videos.events") },
-    { id: "workshop", name: t("videos.workshop") },
-    { id: "projects", name: t("videos.projects") },
-  ]
-
   return (
-    <>
-      <PageTitle title={t("videos.title")} subtitle={t("videos.subtitle")} />
-      <div className="container mx-auto py-12 px-4 bg-white dark:bg-gray-900">
-      <VideoGallery categories={categories} />
+    <div className="bg-white text-gray-950 dark:bg-gray-950 dark:text-white">
+      <PageTitle title={t("videos.title")} subtitle={t("videos.subtitle")} shape="film">
+        <a href="https://www.youtube.com/@PhotographyFSM" target="_blank" rel="noopener noreferrer" className={pill.outlineOnDark}>
+          YouTube
+        </a>
+      </PageTitle>
+      <div className="mx-auto max-w-7xl px-5 py-10 md:px-8 md:py-16">
+        <VideoGallery />
       </div>
-    </>
+    </div>
   )
 }

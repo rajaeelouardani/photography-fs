@@ -4,6 +4,7 @@ import { useMemo, useState } from "react"
 import Image from "next/image"
 import { Box, LayoutGrid } from "lucide-react"
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog"
+import FilterTabs from "@/components/filter-tabs"
 import GalleryRoom from "@/components/gallery-room"
 import { use3D } from "@/hooks/use-3d"
 import { cn } from "@/lib/utils"
@@ -28,24 +29,15 @@ export default function GalleryGrid() {
   return (
     <div>
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-6 md:px-8">
-        <div className="flex flex-wrap gap-2">
-          {(["all", ...photoCategories] as const).map((id) => (
-            <button
-              key={id}
-              type="button"
-              aria-pressed={category === id}
-              onClick={() => setCategory(id)}
-              className={cn(
-                "min-h-11 rounded-full border px-4 text-sm font-semibold transition",
-                category === id
-                  ? "border-black bg-black text-white dark:border-white dark:bg-white dark:text-black"
-                  : "border-gray-300 text-gray-800 hover:border-gray-900 dark:border-gray-700 dark:text-gray-200 dark:hover:border-white",
-              )}
-            >
-              {id === "all" ? t("videos.all") : t(`gallery.categories.${id}`)}
-            </button>
-          ))}
-        </div>
+        <FilterTabs
+          label={t("gallery.title")}
+          active={category}
+          onChange={setCategory}
+          tabs={(["all", ...photoCategories] as const).map((key) => ({
+            key,
+            label: key === "all" ? t("videos.all") : t(`gallery.categories.${key}`),
+          }))}
+        />
         {can3D && (
           <div className="flex rounded-full bg-gray-100 p-1 dark:bg-gray-800">
             {[
@@ -79,7 +71,7 @@ export default function GalleryGrid() {
               key={src}
               type="button"
               onClick={() => setSelected(src)}
-              className="group relative aspect-square overflow-hidden rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
+              className="group relative aspect-square overflow-hidden rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
             >
               <Image
                 src={src}
