@@ -10,8 +10,8 @@ export default function Footer() {
 
   return (
     <footer className="bg-black dark:bg-gray-900 text-white py-12 px-4 md:px-8 border-t border-gray-800 dark:border-gray-700">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
-        <div className="col-span-1 md:col-span-1">
+      <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div className="col-span-2 md:col-span-1">
           <div className="relative h-24 w-24 mb-4">
             <Image src="/images/photography-logo-white.png" alt="Photography Logo" fill className="object-contain" />
           </div>
@@ -82,7 +82,7 @@ export default function Footer() {
           </ul>
         </div>
 
-        <div>
+        <div className="col-span-2 md:col-span-1">
           <h3 className="font-semibold text-lg mb-4">{t("footer.contact")}</h3>
           <div className="space-y-2">
             <div className="flex items-center gap-2">

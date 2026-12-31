@@ -298,7 +298,7 @@ export default function AIChatbot() {
       {/* Floating Action Button */}
       <Button
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed bottom-6 right-6 rounded-full w-14 h-14 bg-red-600 hover:bg-red-700 dark:bg-red-600 dark:hover:bg-red-700 shadow-lg z-50"
+        className="fixed bottom-6 right-6 rounded-full w-14 h-14 border-2 border-white bg-black text-white hover:bg-gray-800 shadow-lg z-50"
         size="lg"
         aria-label="Ouvrir le chat"
       >
@@ -307,8 +307,8 @@ export default function AIChatbot() {
 
       {/* Chat Window */}
       {isOpen && (
-        <Card className="fixed bottom-24 right-6 w-[380px] h-[550px] flex flex-col shadow-2xl z-50 border-2 border-red-600 dark:border-red-700 rounded-xl overflow-hidden">
-          <CardHeader className="bg-gradient-to-r from-red-600 to-red-700 dark:from-red-700 dark:to-red-800 text-white flex flex-row justify-between items-center p-3 border-b-2 border-red-500">
+        <Card className="fixed bottom-24 right-6 w-[380px] h-[550px] flex flex-col shadow-2xl z-50 border border-gray-300 dark:border-gray-700 rounded-xl overflow-hidden">
+          <CardHeader className="bg-black text-white flex flex-row justify-between items-center p-3 border-b border-gray-800">
             <div className="flex items-center gap-2">
               <div className="relative h-8 w-8 rounded-full bg-white p-1 flex items-center justify-center">
                 <Image
@@ -323,7 +323,7 @@ export default function AIChatbot() {
                 <CardTitle className="text-base font-bold flex items-center gap-1.5">
                   رؤيا (Roya) 📸
                 </CardTitle>
-                <p className="text-[10px] text-red-100">Photography Club FSM</p>
+                <p className="text-[10px] text-gray-300">Photography Club FSM</p>
               </div>
               {connectionStatus === "online" ? (
                 <Wifi className="h-4 w-4 text-green-300 ml-1.5" title="Ollama connecté" />
@@ -338,7 +338,7 @@ export default function AIChatbot() {
                   variant="ghost"
                   size="sm"
                   onClick={() => setShowLanguageMenu(!showLanguageMenu)}
-                  className="text-white hover:bg-red-700 dark:hover:bg-red-800 h-8 w-8 p-0"
+                  className="text-white hover:bg-gray-800 hover:text-white h-8 w-8 p-0"
                   title="Change language"
                 >
                   <Languages className="h-4 w-4" />
@@ -352,7 +352,7 @@ export default function AIChatbot() {
                           setShowLanguageMenu(false)
                         }}
                         className={`w-full text-left px-3 py-2 text-sm rounded hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors ${
-                          chatLanguage === "fr" ? "bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 font-semibold" : "text-gray-700 dark:text-gray-300"
+                          chatLanguage === "fr" ? "bg-gray-100 dark:bg-gray-800 text-black dark:text-white font-semibold" : "text-gray-700 dark:text-gray-300"
                         }`}
                       >
                         🇫🇷 Français
@@ -363,7 +363,7 @@ export default function AIChatbot() {
                           setShowLanguageMenu(false)
                         }}
                         className={`w-full text-left px-3 py-2 text-sm rounded hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors ${
-                          chatLanguage === "en" ? "bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 font-semibold" : "text-gray-700 dark:text-gray-300"
+                          chatLanguage === "en" ? "bg-gray-100 dark:bg-gray-800 text-black dark:text-white font-semibold" : "text-gray-700 dark:text-gray-300"
                         }`}
                       >
                         🇬🇧 English
@@ -374,7 +374,7 @@ export default function AIChatbot() {
                           setShowLanguageMenu(false)
                         }}
                         className={`w-full text-left px-3 py-2 text-sm rounded hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors ${
-                          chatLanguage === "ar" ? "bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 font-semibold" : "text-gray-700 dark:text-gray-300"
+                          chatLanguage === "ar" ? "bg-gray-100 dark:bg-gray-800 text-black dark:text-white font-semibold" : "text-gray-700 dark:text-gray-300"
                         }`}
                       >
                         🇲🇦 العربية
@@ -387,7 +387,7 @@ export default function AIChatbot() {
                 variant="ghost"
                 size="sm"
                 onClick={() => setIsOpen(false)}
-                className="text-white hover:bg-red-700 dark:hover:bg-red-800 h-8 w-8 p-0"
+                className="text-white hover:bg-gray-800 hover:text-white h-8 w-8 p-0"
                 aria-label="Fermer le chat"
               >
                 <X className="h-5 w-5" />
@@ -405,7 +405,7 @@ export default function AIChatbot() {
                   <div
                     className={`max-w-[85%] rounded-lg p-2.5 shadow-sm ${
                       msg.role === "user"
-                        ? "bg-gradient-to-br from-red-600 to-red-700 text-white rounded-br-none"
+                        ? "bg-black dark:bg-gray-700 text-white rounded-br-none"
                         : "bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-bl-none border border-gray-200 dark:border-gray-700"
                     }`}
                   >
@@ -441,7 +441,7 @@ export default function AIChatbot() {
                     type="button"
                     onClick={() => handleChoice(choice.label, choice.answer)}
                     disabled={isLoading}
-                    className="rounded-full border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-950 px-2.5 py-1 text-[11px] font-medium text-red-700 dark:text-red-300 hover:bg-red-600 hover:text-white dark:hover:bg-red-700 disabled:opacity-50"
+                    className="rounded-full border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-2.5 py-1 text-[11px] font-medium text-gray-800 dark:text-gray-200 hover:bg-black hover:text-white dark:hover:bg-red-700 disabled:opacity-50"
                   >
                     {choice.label}
                   </button>
@@ -453,13 +453,13 @@ export default function AIChatbot() {
                   onChange={(e) => setInput(e.target.value)}
                   onKeyPress={handleKeyPress}
                   placeholder={getPlaceholder()}
-                  className="flex-1 bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white border-gray-300 dark:border-gray-600 text-xs py-1.5 rounded-lg focus:ring-2 focus:ring-red-500"
+                  className="flex-1 bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white border-gray-300 dark:border-gray-600 text-xs py-1.5 rounded-lg focus:ring-2 focus:ring-gray-500"
                   disabled={isLoading}
                 />
                 <Button 
                   onClick={handleSend} 
                   disabled={isLoading || !input.trim()}
-                  className="bg-red-600 hover:bg-red-700 dark:bg-red-600 dark:hover:bg-red-700 px-3 rounded-lg shadow-md h-8"
+                  className="px-3 rounded-lg shadow-md h-8"
                 >
                   {isLoading ? (
                     <Loader2 className="h-3.5 w-3.5 animate-spin" />

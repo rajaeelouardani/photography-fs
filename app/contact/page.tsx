@@ -1,115 +1,65 @@
 "use client"
 
-import ContactForm from "@/components/contact-form"
 import Link from "next/link"
-import { Button } from "@/components/ui/button"
+import { ArrowUpRight, Instagram, Linkedin, Mail, Phone, Youtube } from "lucide-react"
+import ContactForm from "@/components/contact-form"
+import GlowCard from "@/components/glow-card"
 import MapSection from "@/components/map-section"
-import { Card, CardContent } from "@/components/ui/card"
-import { Instagram, Linkedin, Mail, Phone, Youtube } from "lucide-react"
+import PageTitle from "@/components/page-title"
+import { pill } from "@/components/ui/button-classes"
 import { useLanguage } from "@/contexts/language-context"
 
 export default function ContactPage() {
   const { t } = useLanguage()
 
+  const links = [
+    { icon: Mail, label: t("contact.email"), value: "photographyfsm.pro@gmail.com", href: "mailto:photographyfsm.pro@gmail.com" },
+    { icon: Phone, label: t("contact.phone"), value: "0652226366", href: "tel:0652226366" },
+    { icon: Instagram, label: "Instagram", value: "@photographyfsm.pro", href: "https://instagram.com/photographyfsm.pro" },
+    { icon: Linkedin, label: "LinkedIn", value: "Photography Club FSM", href: "https://www.linkedin.com/in/photography-club-fsm-93a716363" },
+    { icon: Youtube, label: "YouTube", value: "@PhotographyFSM", href: "https://www.youtube.com/@PhotographyFSM" },
+  ]
+
   return (
-    <div className="min-h-screen bg-white dark:bg-gray-900">
-      <div className="container mx-auto py-12 px-4">
-      <h1 className="text-4xl font-bold mb-8 text-center text-gray-900 dark:text-white">{t("contact.title")}</h1>
-      <p className="text-lg text-center max-w-3xl mx-auto mb-6 text-gray-700 dark:text-gray-300">
-        {t("contact.subtitle")}
-      </p>
-      <div className="flex justify-center mb-12">
-        <Button asChild className="bg-red-600 dark:bg-red-700 hover:bg-red-700 dark:hover:bg-red-600 text-white">
-          <Link href="/inscription">{t("home.hero.joinClub")}</Link>
-        </Button>
-      </div>
+    <div className="bg-white text-gray-950 dark:bg-gray-950 dark:text-white">
+      <PageTitle title={t("contact.title")} subtitle={t("contact.subtitle")} shape="plane">
+        <Link href="/inscription" className={pill.onDark}>{t("home.hero.joinClub")}</Link>
+      </PageTitle>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
-        <div className="w-full">
-          <h2 className="text-xl sm:text-2xl font-bold mb-6 text-gray-900 dark:text-white">{t("contact.sendMessage")}</h2>
+      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-12 md:px-8 md:py-20 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
+        <GlowCard className="p-5 md:p-10">
+          <h2 className="font-display mb-8 text-3xl font-extrabold tracking-tight">{t("contact.sendMessage")}</h2>
           <ContactForm />
-        </div>
+        </GlowCard>
 
-        <div className="w-full">
-          <h2 className="text-2xl font-bold mb-6 text-gray-900 dark:text-white">{t("contact.contactInfo")}</h2>
-
-          <div className="space-y-6">
-            <div className="flex items-start gap-4">
-              <Mail className="h-6 w-6 text-primary mt-1" />
-              <div>
-                <h3 className="font-medium text-gray-900 dark:text-white">{t("contact.email")}</h3>
-                <a href="mailto:photographyfsm.pro@gmail.com" className="text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-red-500">
-                  photographyfsm.pro@gmail.com
-                </a>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-4">
-              <Phone className="h-6 w-6 text-primary mt-1" />
-              <div>
-                <h3 className="font-medium text-gray-900 dark:text-white">{t("contact.phone")}</h3>
-                <a href="tel:0652226366" className="text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-red-500">
-                  0652226366
-                </a>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-4">
-              <Instagram className="h-6 w-6 text-primary mt-1" />
-              <div>
-                <h3 className="font-medium text-gray-900 dark:text-white">Instagram</h3>
-                <a
-                  href="https://instagram.com/photographyfsm.pro"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-red-500"
-                >
-                  @photographyfsm.pro
-                </a>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-4">
-              <Linkedin className="h-6 w-6 text-primary mt-1" />
-              <div>
-                <h3 className="font-medium text-gray-900 dark:text-white">LinkedIn</h3>
-                <a
-                  href="https://www.linkedin.com/in/photography-club-fsm-93a716363"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-red-500"
-                >
-                  Photography Club FSM
-                </a>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-4">
-              <Youtube className="h-6 w-6 text-primary mt-1" />
-              <div>
-                <h3 className="font-medium text-gray-900 dark:text-white">YouTube</h3>
-                <a
-                  href="https://www.youtube.com/@PhotographyFSM"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-red-500"
-                >
-                  @PhotographyFSM
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-8">
-            <h3 className="font-medium mb-4 text-gray-900 dark:text-white">{t("contact.ourLocation")}</h3>
-            <Card className="bg-white dark:bg-gray-900 border-gray-200 dark:border-gray-700">
-              <CardContent className="p-0 h-[250px] sm:h-[300px]">
-                <MapSection />
-              </CardContent>
-            </Card>
+        <div className="flex flex-col">
+          <h2 className="font-display text-3xl font-extrabold tracking-tight">{t("contact.contactInfo")}</h2>
+          <ul className="mt-5 border-t border-gray-200 dark:border-gray-800">
+            {links.map(({ icon: Icon, label, value, href }) => {
+              const external = href.startsWith("http")
+              return (
+                <li key={href} className="border-b border-gray-200 dark:border-gray-800">
+                  <a
+                    href={href}
+                    {...(external && { target: "_blank", rel: "noopener noreferrer" })}
+                    className="group flex min-h-16 items-center gap-4 py-3 transition-[padding] duration-300 hover:ps-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-current"
+                  >
+                    <Icon className="h-5 w-5 shrink-0" />
+                    <span className="min-w-0">
+                      <span className="block text-sm text-gray-600 dark:text-gray-400">{label}</span>
+                      <bdi className="block break-words font-semibold">{value}</bdi>
+                    </span>
+                    <ArrowUpRight className="ms-auto h-5 w-5 shrink-0 text-gray-500 transition group-hover:text-current rtl:-scale-x-100" />
+                  </a>
+                </li>
+              )
+            })}
+          </ul>
+          <h2 className="mb-4 mt-8 text-xl font-bold">{t("contact.ourLocation")}</h2>
+          <div className="min-h-64 flex-1 overflow-hidden rounded-3xl bg-gray-200 dark:bg-gray-900 [&>iframe]:block [&>iframe]:h-full [&>iframe]:min-h-64">
+            <MapSection />
           </div>
         </div>
-      </div>
       </div>
     </div>
   )

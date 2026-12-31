@@ -2,334 +2,187 @@
 
 import Link from "next/link"
 import Image from "next/image"
-import { ChevronDown, Instagram, Linkedin, Mail, MapPin, Youtube } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import ImageSlider from "@/components/image-slider"
-import PartnerLogos from "@/components/partner-logos"
+import { Instagram, Linkedin, Mail, MapPin, Youtube } from "lucide-react"
+import Coverflow from "@/components/coverflow"
+import LensJourney from "@/components/lens-journey"
 import MapSection from "@/components/map-section"
+import PartnerLogos from "@/components/partner-logos"
 import Reveal from "@/components/reveal"
+import Scramble from "@/components/scramble"
+import Tilt from "@/components/tilt"
 import { useLanguage } from "@/contexts/language-context"
+
+/** Après cette date, la séance disparaît de l'accueil. */
+const SESSION_END = Date.parse("2026-12-08T23:59:00+01:00")
+
+const heading = "font-display text-4xl font-extrabold leading-[1.03] tracking-tight md:text-5xl"
+const button =
+  "inline-flex min-h-12 items-center rounded-full px-7 font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
+
+const kartingPhotos = ["03", "06", "09", "04", "08", "05", "02", "07"].map((n) => `/images/karting-${n}.jpg`)
+
+const socials = [
+  { href: "https://instagram.com/photographyfsm.pro", icon: Instagram, label: "Instagram" },
+  { href: "https://www.linkedin.com/in/photography-club-fsm-93a716363", icon: Linkedin, label: "LinkedIn" },
+  { href: "https://www.youtube.com/@PhotographyFSM", icon: Youtube, label: "YouTube" },
+]
 
 export default function HomePage() {
   const { t } = useLanguage()
+  const past = Date.now() > SESSION_END
+
+  const news = [
+    { key: "firstPrize", date: "firstPrizeDate", desc: "firstPrizeDesc", image: "/images/img-20250410-wa0056.jpg" },
+    { key: "participationUMI", date: "participationUMIDate", desc: "participationUMIDesc", image: "/images/umi-out-of-box-participation.jpeg" },
+    { key: "workshopAnimation", date: "workshopDate", desc: "workshopDesc", image: "/images/img_0560.jpg" },
+  ]
 
   return (
-    <div className="flex flex-col min-h-screen overflow-x-hidden bg-white dark:bg-gray-950">
-      <section className="relative w-full min-h-[88vh] bg-black">
-        <ImageSlider />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/45 to-black/70" />
-        <div className="pointer-events-none absolute -left-24 top-16 h-72 w-72 rounded-full bg-red-600/30 blur-3xl" />
-        <div className="pointer-events-none absolute -right-16 bottom-10 h-80 w-80 rounded-full bg-orange-500/20 blur-3xl" />
+    <div className="bg-white text-gray-950 dark:bg-gray-950 dark:text-white">
+      <LensJourney />
 
-        <div className="absolute inset-0 flex flex-col items-center justify-center px-4 text-center">
-          <div className="hero-rise max-w-5xl">
-            <p className="mb-5 inline-flex items-center rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm font-medium text-white/90 backdrop-blur-md">
-              Faculté des Sciences · Meknès
-            </p>
-            <h1 className="text-5xl font-extrabold tracking-tight text-white md:text-7xl lg:text-8xl">
-              Photography <span className="text-red-500">Club</span> FSM
-            </h1>
-            <p className="mx-auto mt-6 max-w-2xl text-lg text-white/85 md:text-2xl">
-              {t("home.hero.tagline")}
-            </p>
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-              <Button
-                asChild
-                size="lg"
-                className="rounded-full bg-red-600 px-7 text-white shadow-[0_12px_30px_rgba(220,38,38,0.35)] hover:bg-red-700"
-              >
-                <Link href="/gallery">{t("home.hero.discoverGallery")} →</Link>
-              </Button>
-              <Button
-                asChild
-                size="lg"
-                className="rounded-full bg-white px-7 text-gray-900 shadow-lg hover:bg-gray-100"
-              >
-                <Link href="/inscription">{t("home.hero.joinClub")} →</Link>
-              </Button>
-              <Button
-                asChild
-                size="lg"
-                variant="outline"
-                className="rounded-full border-white/40 bg-white/10 px-7 text-white backdrop-blur hover:bg-white/20"
-              >
-                <Link href="/contact">{t("home.hero.contactUs")}</Link>
-              </Button>
-            </div>
-          </div>
-          <a
-            href="#about"
-            className="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/70 transition hover:text-white"
-            aria-label="Scroll"
-          >
-            <ChevronDown className="h-7 w-7 animate-bounce" />
-          </a>
-        </div>
-      </section>
-
-      <section id="about" className="relative px-4 py-24 md:px-8">
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-red-50 to-transparent dark:from-red-950/20" />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-14 md:grid-cols-2">
-          <Reveal>
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-red-600">
-              {t("home.about.title")}
-            </p>
-            <h2 className="mb-6 text-4xl font-extrabold tracking-tight text-gray-950 dark:text-white md:text-5xl">
-              {t("home.about.title").split(" ").slice(0, -1).join(" ")}{" "}
-              <span className="text-red-600">{t("home.about.title").split(" ").slice(-1)}</span>
-            </h2>
-            <p className="mb-4 text-lg leading-relaxed text-gray-600 dark:text-gray-300">
-              {t("home.about.description1")}
-            </p>
-            <p className="mb-8 text-lg leading-relaxed text-gray-600 dark:text-gray-300">
-              {t("home.about.description2")}
-            </p>
-            <Button asChild className="rounded-full bg-red-600 px-6 text-white hover:bg-red-700">
-              <Link href="/about">{t("home.about.learnMore")} →</Link>
-            </Button>
-          </Reveal>
-          <Reveal delay={120}>
-            <div className="relative h-[420px] overflow-hidden rounded-[2rem] shadow-[0_30px_80px_rgba(0,0,0,0.15)] md:h-[520px]">
-              <Image
-                src="/images/event-official-visit.jpeg"
-                alt="Visite officielle à la Faculté des Sciences de Meknès"
-                fill
-                sizes="(max-width: 768px) 100vw, 50vw"
-                quality={70}
-                className="object-cover transition duration-700 hover:scale-105"
-              />
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="relative overflow-hidden bg-gray-950 px-4 py-24 md:px-8">
-        <div className="pointer-events-none absolute -left-20 top-10 h-64 w-64 rounded-full bg-red-600/25 blur-3xl" />
-        <div className="relative mx-auto max-w-7xl">
-          <Reveal>
-            <div className="mb-12 text-center">
-              <h2 className="text-4xl font-extrabold tracking-tight text-white md:text-5xl">
-                {t("home.upcoming.title").split(" ").slice(0, -1).join(" ")}{" "}
-                <span className="text-red-500">{t("home.upcoming.title").split(" ").slice(-1)}</span>
-              </h2>
-            </div>
-          </Reveal>
-          <div className="grid items-center gap-10 lg:grid-cols-2">
-            <Reveal>
-              <div className="relative mx-auto aspect-square w-full max-w-xl overflow-hidden rounded-[2rem] border border-white/10 shadow-2xl">
-                <Image
-                  src="/images/seance-premiere.png"
-                  alt={t("home.upcoming.posterAlt")}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  quality={75}
-                  className="object-cover"
-                />
-              </div>
-            </Reveal>
-            <Reveal delay={140}>
-              <div className="rounded-[2rem] border border-white/10 bg-white/5 p-8 backdrop-blur-md md:p-10">
-                <p className="mb-4 inline-flex rounded-full bg-red-600 px-3 py-1 text-sm font-semibold text-white">
-                  {t("home.upcoming.badge")}
-                </p>
-                <p className="mb-2 font-semibold text-red-400">
-                  {t("home.upcoming.date")} · {t("home.upcoming.time")}
-                </p>
-                <h3 className="mb-3 text-3xl font-extrabold text-white">{t("home.upcoming.eventTitle")}</h3>
-                <p className="mb-4 text-gray-300">{t("home.upcoming.place")}</p>
-                <p className="mb-6 text-lg text-gray-200">{t("home.upcoming.description")}</p>
-                <p className="mb-3 text-sm font-semibold uppercase tracking-wide text-gray-400">
-                  {t("home.upcoming.program")}
-                </p>
-                <ul className="mb-8 grid grid-cols-1 gap-2 text-gray-200 sm:grid-cols-2">
-                  {["item1", "item2", "item3", "item4", "item5", "item6", "item7"].map((item) => (
-                    <li key={item} className="flex items-start gap-2">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-red-500" />
-                      <span>{t(`home.upcoming.${item}`)}</span>
-                    </li>
-                  ))}
-                </ul>
-                <Button asChild size="lg" className="rounded-full bg-red-600 px-7 text-white hover:bg-red-700">
-                  <Link href="/inscription">{t("home.upcoming.register")} →</Link>
-                </Button>
-              </div>
-            </Reveal>
+      <section id="about" className="scroll-mt-16 px-5 py-14 md:px-8 md:py-20">
+        <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-[1fr_1.15fr] md:gap-16">
+          <h2 className={heading}><Scramble text={t("home.about.title")} /></h2>
+          <div className="space-y-6 text-lg leading-relaxed text-gray-700 dark:text-gray-300">
+            <p>{t("home.about.description1")}</p>
+            <Link href="/about" className={`${button} bg-black text-white hover:bg-gray-800 dark:bg-white dark:text-black dark:hover:bg-gray-200`}>
+              {t("home.about.learnMore")}
+            </Link>
           </div>
         </div>
       </section>
 
-      <section className="px-4 py-24 md:px-8">
+      <section className="overflow-hidden bg-black py-14 text-white md:py-20">
+        <div className="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-[1fr_1.15fr] md:gap-16 md:px-8">
+          <div>
+            <h2 className={heading}><Scramble text={t("home.karting.title")} /></h2>
+            <p className="mt-4 text-lg font-semibold text-red-400">{t("home.karting.date")}</p>
+          </div>
+          <div className="text-lg leading-relaxed text-gray-300">
+            <p>{t("home.karting.description")}</p>
+            <a
+              href="https://riduge.online/karting#phototheque"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${button} mt-6 bg-white text-black hover:bg-gray-200`}
+            >
+              {t("home.karting.gallery")}
+            </a>
+          </div>
+        </div>
+        <div className="mt-6">
+          <Coverflow sources={kartingPhotos} alt={t("home.karting.photoAlt")} />
+        </div>
+      </section>
+
+      <section className="px-5 py-14 md:px-8 md:py-20">
         <div className="mx-auto max-w-7xl">
-          <Reveal>
-            <div className="mb-12 text-center">
-              <h2 className="text-4xl font-extrabold tracking-tight text-gray-950 dark:text-white md:text-5xl">
-                {t("home.news.title").split(" ").slice(0, -1).join(" ")}{" "}
-                <span className="text-red-600">{t("home.news.title").split(" ").slice(-1)}</span>
-              </h2>
-            </div>
-          </Reveal>
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            {[
-              {
-                image: "/images/umi-out-of-box-participation.jpeg",
-                title: t("home.news.participationUMI"),
-                date: t("home.news.participationUMIDate"),
-                desc: t("home.news.participationUMIDesc"),
-              },
-              {
-                image: "/images/img-20250410-wa0056.jpg",
-                title: t("home.news.firstPrize"),
-                date: t("home.news.firstPrizeDate"),
-                desc: t("home.news.firstPrizeDesc"),
-              },
-              {
-                image: "/images/img_0560.jpg",
-                title: t("home.news.workshopAnimation"),
-                date: t("home.news.workshopDate"),
-                desc: t("home.news.workshopDesc"),
-              },
-            ].map((item, index) => (
-              <Reveal key={item.title} delay={index * 100}>
-                <article className="group h-full overflow-hidden rounded-[1.75rem] border border-gray-200/80 bg-white shadow-[0_18px_50px_rgba(0,0,0,0.06)] transition duration-500 hover:-translate-y-1 hover:shadow-[0_28px_60px_rgba(0,0,0,0.12)] dark:border-gray-800 dark:bg-gray-900">
-                  <div className="relative h-64 w-full overflow-hidden">
-                    <Image
-                      src={item.image}
-                      alt={item.title}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                      quality={65}
-                      className="object-cover transition duration-700 group-hover:scale-105"
-                    />
+          <h2 className={heading}><Scramble text={t("home.news.title")} /></h2>
+          <div className="mt-8 grid gap-8 md:grid-cols-3">
+            {news.map((item) => (
+              <article key={item.key} className="grid grid-cols-[7.5rem_1fr] items-start gap-4 md:block">
+                <Tilt>
+                  <div className="relative aspect-square overflow-hidden rounded-sm md:aspect-[3/2]">
+                    <Image src={item.image} alt="" fill sizes="(max-width: 768px) 120px, 33vw" quality={70} className="object-cover" />
                   </div>
-                  <div className="p-6">
-                    <h3 className="mb-2 text-xl font-bold text-gray-950 dark:text-white">{item.title}</h3>
-                    <p className="mb-3 text-sm font-medium text-red-600">{item.date}</p>
-                    <p className="text-gray-600 dark:text-gray-300">{item.desc}</p>
-                  </div>
-                </article>
-              </Reveal>
+                </Tilt>
+                <div className="md:mt-4">
+                  <p className="text-sm font-medium text-red-600 dark:text-red-400">{t(`home.news.${item.date}`)}</p>
+                  <h3 className="mt-1 text-lg font-bold leading-tight md:text-xl">{t(`home.news.${item.key}`)}</h3>
+                  <p className="mt-2 hidden leading-relaxed text-gray-700 dark:text-gray-300 md:block">{t(`home.news.${item.desc}`)}</p>
+                </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="bg-gray-50 px-4 py-24 dark:bg-gray-900/50 md:px-8">
-        <div className="mx-auto max-w-7xl">
-          <div className="mb-10 grid items-center gap-10 lg:grid-cols-2">
-            <Reveal>
-              <div className="relative h-[420px] overflow-hidden rounded-[2rem] shadow-[0_30px_80px_rgba(0,0,0,0.12)]">
-                <Image
-                  src="/images/karting-01.jpg"
-                  alt={t("home.karting.posterAlt")}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  quality={70}
-                  className="object-cover object-top"
-                />
+      {!past && (
+        <section className="overflow-hidden bg-black px-5 py-14 text-white md:px-8 md:py-20">
+          <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-[1fr_1.1fr]">
+            <div className="[perspective:1400px]">
+              <div className="mx-auto max-w-lg [transform:rotateY(14deg)_rotateX(4deg)] rtl:[transform:rotateY(-14deg)_rotateX(4deg)]">
+                <Tilt amount={14}>
+                  <Image
+                    src="/images/seance-premiere.png"
+                    alt={t("home.upcoming.posterAlt")}
+                    width={1080}
+                    height={1080}
+                    sizes="(max-width: 1024px) 90vw, 32rem"
+                    quality={75}
+                    className="h-auto w-full shadow-[0_40px_80px_rgba(0,0,0,.6)]"
+                  />
+                </Tilt>
               </div>
-            </Reveal>
-            <Reveal delay={120}>
-              <p className="mb-3 font-semibold text-red-600 dark:text-red-400">{t("home.karting.date")}</p>
-              <h2 className="mb-4 text-4xl font-extrabold tracking-tight text-gray-950 dark:text-white md:text-5xl">
-                {t("home.karting.title")}
-              </h2>
-              <p className="mb-4 text-lg text-gray-600 dark:text-gray-300">{t("home.karting.subtitle")}</p>
-              <p className="mb-8 text-lg text-gray-600 dark:text-gray-300">{t("home.karting.description")}</p>
-              <Button asChild className="rounded-full bg-red-600 px-6 text-white hover:bg-red-700">
-                <a href="https://riduge.online/karting#phototheque" target="_blank" rel="noopener noreferrer">
-                  {t("home.karting.gallery")} →
-                </a>
-              </Button>
-            </Reveal>
+            </div>
+            <div>
+              <h2 className={heading}><Scramble text={t("home.upcoming.eventTitle")} /></h2>
+              <p className="mt-5 text-lg font-semibold">
+                {t("home.upcoming.badge")} · {t("home.upcoming.date")} · {t("home.upcoming.time")} · {t("home.upcoming.place")}
+              </p>
+              <p className="mt-4 max-w-xl text-lg leading-relaxed">{t("home.upcoming.description")}</p>
+              <ul className="mt-6 grid max-w-xl gap-x-8 sm:grid-cols-2">
+                {["item1", "item2", "item3", "item4", "item5", "item6"].map((item) => (
+                  <li key={item} className="border-t border-white/40 py-3 font-medium">
+                    {t(`home.upcoming.${item}`)}
+                  </li>
+                ))}
+              </ul>
+              <Link href="/inscription" className={`${button} mt-6 bg-white text-black hover:bg-gray-200`}>
+                {t("home.upcoming.register")}
+              </Link>
+            </div>
           </div>
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
-            {["karting-02.jpg", "karting-03.jpg", "karting-04.jpg", "karting-05.jpg", "karting-09.jpg", "karting-06.jpg", "karting-07.jpg", "karting-08.jpg"].map(
-              (file, index) => (
-                <Reveal key={file} delay={index * 40}>
-                  <div className="relative h-56 overflow-hidden rounded-2xl md:h-64">
-                    <Image
-                      src={`/images/${file}`}
-                      alt={t("home.karting.photoAlt")}
-                      fill
-                      sizes="(max-width: 768px) 50vw, 33vw"
-                      quality={65}
-                      className="object-cover transition duration-700 hover:scale-105"
-                    />
-                  </div>
-                </Reveal>
-              ),
-            )}
+        </section>
+      )}
+
+      <section className="px-5 py-14 md:px-8 md:py-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-6">
+            <h2 className={heading}><Scramble text={t("home.partners.title")} /></h2>
+            <Link href="/partners" className={`${button} border border-current hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black`}>
+              {t("home.partners.seeAll")}
+            </Link>
           </div>
+          <PartnerLogos />
         </div>
       </section>
 
-      <section className="px-4 py-24 md:px-8">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 md:grid-cols-2">
+      <section className="grid bg-gray-100 dark:bg-gray-900 lg:grid-cols-2">
+        <div className="px-5 py-14 md:px-8 md:py-20 lg:ps-[max(2rem,calc((100vw-80rem)/2+2rem))]">
           <Reveal>
-            <h2 className="mb-6 text-4xl font-extrabold tracking-tight text-gray-950 dark:text-white md:text-5xl">
-              {t("home.location.title")}
-            </h2>
-            <p className="mb-8 text-lg text-gray-600 dark:text-gray-300">{t("home.location.description")}</p>
-            <div className="mb-4 flex items-center gap-2">
-              <MapPin className="h-5 w-5 text-red-600" />
-              <span className="text-gray-700 dark:text-gray-200">{t("home.location.address")}</span>
-            </div>
-            <div className="mb-8 flex items-center gap-2">
-              <Mail className="h-5 w-5 text-red-600" />
-              <a href="mailto:photographyfsm.pro@gmail.com" className="text-gray-700 hover:underline dark:text-gray-200">
-                photographyfsm.pro@gmail.com
-              </a>
-            </div>
-            <div className="flex gap-3">
-              {[
-                { href: "https://instagram.com/photographyfsm.pro", icon: Instagram, label: "Instagram" },
-                { href: "https://www.linkedin.com/in/photography-club-fsm-93a716363", icon: Linkedin, label: "LinkedIn" },
-                { href: "https://www.youtube.com/@PhotographyFSM", icon: Youtube, label: "YouTube" },
-              ].map((social) => (
-                <Button
+            <h2 className={heading}><Scramble text={t("home.location.title")} /></h2>
+            <p className="mt-6 max-w-lg text-lg leading-relaxed text-gray-700 dark:text-gray-300">{t("home.location.description")}</p>
+            <p className="mt-8 flex items-center gap-3 text-lg">
+              <MapPin className="h-5 w-5 shrink-0 text-gray-500" />
+              {t("home.location.address")}
+            </p>
+            <a href="mailto:photographyfsm.pro@gmail.com" className="mt-3 flex items-center gap-3 text-lg hover:underline">
+              <Mail className="h-5 w-5 shrink-0 text-gray-500" />
+              photographyfsm.pro@gmail.com
+            </a>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Link href="/inscription" className={`${button} bg-black text-white hover:bg-gray-800 dark:bg-white dark:text-black dark:hover:bg-gray-200`}>
+                {t("home.hero.joinClub")}
+              </Link>
+              {socials.map((social) => (
+                <a
                   key={social.label}
-                  asChild
-                  size="icon"
-                  variant="outline"
-                  className="rounded-full border-red-200 hover:bg-red-50 dark:border-red-900 dark:hover:bg-red-950"
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.label}
+                  className="grid h-12 w-12 place-items-center rounded-full bg-black text-white transition hover:bg-gray-700 dark:bg-gray-700 dark:hover:bg-gray-600"
                 >
-                  <a href={social.href} target="_blank" rel="noopener noreferrer" aria-label={social.label}>
-                    <social.icon className="h-5 w-5 text-red-600" />
-                  </a>
-                </Button>
+                  <social.icon className="h-5 w-5" />
+                </a>
               ))}
             </div>
           </Reveal>
-          <Reveal delay={120}>
-            <div className="h-[400px] overflow-hidden rounded-[2rem] border border-gray-200 shadow-[0_24px_60px_rgba(0,0,0,0.08)] dark:border-gray-800">
-              <MapSection />
-            </div>
-          </Reveal>
         </div>
-      </section>
-
-      <section className="bg-gray-50 px-4 py-24 dark:bg-gray-900/40 md:px-8">
-        <div className="mx-auto max-w-7xl">
-          <Reveal>
-            <div className="mb-12 text-center">
-              <h2 className="text-4xl font-extrabold tracking-tight text-gray-950 dark:text-white md:text-5xl">
-                {t("home.partners.title").split(" ").slice(0, -1).join(" ")}{" "}
-                <span className="text-red-600">{t("home.partners.title").split(" ").slice(-1)}</span>
-              </h2>
-            </div>
-          </Reveal>
-          <PartnerLogos />
-          <Reveal delay={120}>
-            <div className="mt-10 text-center">
-              <Button
-                asChild
-                variant="outline"
-                className="rounded-full border-red-600 px-6 text-red-600 hover:bg-red-50 dark:border-red-500 dark:text-red-400 dark:hover:bg-red-950"
-              >
-                <Link href="/partners">{t("home.partners.seeAll")} →</Link>
-              </Button>
-            </div>
-          </Reveal>
+        <div className="h-[240px] lg:h-auto">
+          <MapSection />
         </div>
       </section>
     </div>

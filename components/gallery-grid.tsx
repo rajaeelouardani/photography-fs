@@ -1,145 +1,98 @@
 "use client"
 
-import { useState } from "react"
+import { useMemo, useState } from "react"
 import Image from "next/image"
-import { Dialog, DialogContent } from "@/components/ui/dialog"
-import { Button } from "@/components/ui/button"
+import { Box, LayoutGrid } from "lucide-react"
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog"
+import FilterTabs from "@/components/filter-tabs"
+import GalleryRoom from "@/components/gallery-room"
+import { use3D } from "@/hooks/use-3d"
+import { cn } from "@/lib/utils"
+import { photoCategories, photos, type PhotoCategory } from "@/lib/photos"
+import { useLanguage } from "@/contexts/language-context"
 
-// Données de la galerie organisées par catégorie
-const galleryItems = {
-  portrait: [
-    { id: 1, image: "/images/portrait-1.jpeg" },
-    { id: 2, image: "/images/portrait-2.jpeg" },
-    { id: 3, image: "/images/portrait-3.jpeg" },
-    { id: 4, image: "/images/portrait-4.jpeg", position: "top" }, // Focaliser sur le haut
-    { id: 5, image: "/images/portrait-5.jpeg" },
-    { id: 6, image: "/images/portrait-6.jpeg" },
-    { id: 7, image: "/images/portrait-7.jpeg" },
-    { id: 8, image: "/images/portrait-8.jpeg" },
-    { id: 9, image: "/images/portrait-9.jpeg" },
-  ],
-  landscape: [
-    { id: 1, image: "/images/landscape-1.jpeg" },
-    { id: 2, image: "/images/landscape-2.jpeg" },
-    { id: 3, image: "/images/landscape-3.jpeg" },
-    { id: 4, image: "/images/landscape-4.jpeg" },
-    { id: 5, image: "/images/landscape-5.jpeg" },
-    { id: 6, image: "/images/landscape-6.jpeg" },
-    { id: 7, image: "/images/landscape-7.jpeg" },
-  ],
-  street: [
-    { id: 1, image: "/images/street-1.jpeg" },
-    { id: 2, image: "/images/street-2.jpeg" },
-    { id: 3, image: "/images/street-3.jpeg" },
-    { id: 4, image: "/images/street-4.jpeg" },
-    { id: 5, image: "/images/street-5.jpeg" },
-    { id: 6, image: "/images/street-6.jpeg" },
-    { id: 7, image: "/images/street-7.jpeg" },
-  ],
-  architecture: [
-    { id: 1, image: "/images/architecture-1.jpeg" },
-    { id: 2, image: "/images/architecture-2.jpeg" },
-    { id: 3, image: "/images/architecture-3.jpeg" },
-    { id: 4, image: "/images/architecture-4.jpeg" },
-    { id: 5, image: "/images/architecture-5.jpeg" },
-    { id: 6, image: "/images/architecture-6.jpeg" },
-    { id: 7, image: "/images/architecture-7.jpeg" },
-    { id: 8, image: "/images/architecture-8.jpeg" },
-    { id: 9, image: "/images/architecture-9.jpeg" },
-    { id: 10, image: "/images/architecture-10.jpeg" },
-  ],
-  macro: [
-    { id: 1, image: "/images/macro-1.jpeg" },
-    { id: 2, image: "/images/macro-2.jpeg" },
-  ],
-  events: [
-    { id: 1, image: "/images/award-ceremony.jpg" },
-    { id: 2, image: "/images/event-official-visit.jpeg" },
-    { id: 3, image: "/images/umi-out-of-box-participation.jpeg" },
-    { id: 4, image: "/images/exhibition-1.jpg" },
-    { id: 5, image: "/images/event-group-photo.jpeg" },
-  ],
-}
+/** Photos cadrées sur le haut pour garder les visages dans la vignette. */
+const topAligned = new Set(["/images/portrait-4.jpeg"])
 
-export default function GalleryGrid({ categories }) {
-  const [activeCategory, setActiveCategory] = useState("all")
-  const [selectedImage, setSelectedImage] = useState(null)
-
-  // Filtrer les éléments en fonction de la catégorie active
-  const getFilteredItems = () => {
-    if (activeCategory === "all") {
-      // Combiner toutes les catégories
-      return Object.values(galleryItems)
-        .flat()
-        .map((item, index) => ({
-          ...item,
-          id: `all-${index}`, // Assurer des IDs uniques
-        }))
-    }
-
-    return galleryItems[activeCategory] || []
-  }
-
-  const filteredItems = getFilteredItems()
+export default function GalleryGrid() {
+  const { t } = useLanguage()
+  const [category, setCategory] = useState<PhotoCategory | "all">("all")
+  const [view, setView] = useState<"room" | "grid">("room")
+  const [selected, setSelected] = useState<string | null>(null)
+  const can3D = use3D()
+  const sources = useMemo(
+    () => (category === "all" ? photoCategories.flatMap((c) => photos[c]) : photos[category]),
+    [category],
+  )
+  const showRoom = view === "room" && can3D !== false
 
   return (
     <div>
-      {/* Filtres de catégorie */}
-      <div className="flex flex-wrap justify-center gap-2 mb-8">
-        {categories.map((category) => (
-          <Button
-            key={category.id}
-            variant={activeCategory === category.id ? "default" : "outline"}
-            onClick={() => setActiveCategory(category.id)}
-            className="mb-2"
-          >
-            {category.name}
-          </Button>
-        ))}
-      </div>
-
-      {/* Grille de galerie */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-        {filteredItems.map((item) => (
-          <div
-            key={item.id}
-            className="relative aspect-square overflow-hidden rounded-md cursor-pointer group"
-            onClick={() => setSelectedImage(item)}
-          >
-            <Image
-              src={item.image || "/placeholder.svg"}
-              alt="Photo de galerie"
-              fill
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-              quality={65}
-              className="object-cover transition-transform duration-300 group-hover:scale-105"
-              style={{ objectPosition: item.position || "center" }}
-            />
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-6 md:px-8">
+        <FilterTabs
+          label={t("gallery.title")}
+          active={category}
+          onChange={setCategory}
+          tabs={(["all", ...photoCategories] as const).map((key) => ({
+            key,
+            label: key === "all" ? t("videos.all") : t(`gallery.categories.${key}`),
+          }))}
+        />
+        {can3D && (
+          <div className="flex rounded-full bg-gray-100 p-1 dark:bg-gray-800">
+            {[
+              { id: "room" as const, icon: Box, label: t("gallery.room") },
+              { id: "grid" as const, icon: LayoutGrid, label: t("gallery.grid") },
+            ].map((v) => (
+              <button
+                key={v.id}
+                type="button"
+                aria-pressed={view === v.id}
+                onClick={() => setView(v.id)}
+                className={cn(
+                  "inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold transition",
+                  view === v.id ? "bg-black text-white dark:bg-white dark:text-black" : "text-gray-700 dark:text-gray-300",
+                )}
+              >
+                <v.icon className="h-4 w-4" />
+                {v.label}
+              </button>
+            ))}
           </div>
-        ))}
+        )}
       </div>
 
-      {/* État vide */}
-      {filteredItems.length === 0 && (
-        <div className="text-center py-12">
-          <p className="text-lg text-gray-700 dark:text-gray-300">Aucune image trouvée dans cette catégorie.</p>
+      {showRoom ? (
+        can3D && <GalleryRoom sources={sources} onOpen={setSelected} />
+      ) : (
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-3 px-4 md:grid-cols-3 md:px-8 lg:grid-cols-4">
+          {sources.map((src) => (
+            <button
+              key={src}
+              type="button"
+              onClick={() => setSelected(src)}
+              className="group relative aspect-square overflow-hidden rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+            >
+              <Image
+                src={src}
+                alt="Photo de galerie"
+                fill
+                sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                quality={65}
+                className="object-cover transition-transform duration-300 group-hover:scale-105"
+                style={{ objectPosition: topAligned.has(src) ? "top" : "center" }}
+              />
+            </button>
+          ))}
         </div>
       )}
 
-      {/* Dialogue lightbox */}
-      <Dialog open={!!selectedImage} onOpenChange={(open) => !open && setSelectedImage(null)}>
-        <DialogContent className="max-w-4xl p-0 bg-transparent border-none">
-          <div className="relative w-full aspect-[4/3] bg-black dark:bg-gray-900 rounded-lg overflow-hidden">
-            {selectedImage && (
-              <Image
-                src={selectedImage.image || "/placeholder.svg"}
-                alt="Photo agrandie"
-                fill
-                sizes="100vw"
-                quality={75}
-                className="object-contain"
-                style={{ objectPosition: selectedImage.position || "center" }}
-              />
+      <Dialog open={!!selected} onOpenChange={(open) => !open && setSelected(null)}>
+        <DialogContent className="max-w-5xl border-none bg-black p-0" aria-describedby={undefined}>
+          <DialogTitle className="sr-only">{t("gallery.title")}</DialogTitle>
+          <div className="relative h-[82svh] w-full overflow-hidden rounded-lg bg-black">
+            {selected && (
+              <Image src={selected} alt="Photo agrandie" fill sizes="100vw" quality={75} className="object-contain" />
             )}
           </div>
         </DialogContent>

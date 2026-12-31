@@ -10,7 +10,7 @@
     --card-foreground: 240 10% 3.9%;
     --popover: 0 0% 100%;
     --popover-foreground: 240 10% 3.9%;
-    --primary: 0 72% 51%;
+    --primary: 0 0% 4%;
     --primary-foreground: 0 0% 98%;
     --secondary: 240 4.8% 95.9%;
     --secondary-foreground: 240 5.9% 10%;
@@ -22,12 +22,18 @@
     --destructive-foreground: 0 0% 98%;
     --border: 240 5.9% 90%;
     --input: 240 5.9% 90%;
-    --ring: 0 72% 51%;
+    --ring: 0 0% 4%;
     --radius: 0.5rem;
     --chart-1: 0 72% 51%;
     --chart-2: 260 50% 60%;
     --chart-3: 10 90% 60%;
     --chart-4: 40 100% 50%;
+  }
+
+  .dark {
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 4%;
+    --ring: 0 0% 98%;
   }
 }
 
@@ -41,6 +47,10 @@
 }
 
 @layer utilities {
+  .font-display {
+    font-stretch: 118%;
+  }
+
   .perspective-2000 {
     perspective: 2000px;
   }
@@ -50,37 +60,200 @@
   }
 }
 
-@keyframes hero-rise {
+/* Faisceaux de lumière derrière les titres de page. */
+.page-beams {
+  position: absolute;
+  inset: -40% -10%;
+  z-index: -10;
+  transform: rotate(22deg);
+  background: linear-gradient(
+    90deg,
+    transparent 8%,
+    #ffffff17 13%,
+    transparent 19%,
+    transparent 30%,
+    #ffffff0f 34%,
+    #ffffff26 38%,
+    transparent 45%,
+    transparent 60%,
+    #ffffff1c 66%,
+    transparent 70%,
+    #ffffff12 80%,
+    transparent 90%
+  );
+  mask-image: linear-gradient(#000 25%, transparent 72%);
+  animation: beams 18s ease-in-out infinite alternate;
+}
+
+@keyframes beams {
   from {
-    opacity: 0;
-    transform: translateY(28px);
+    transform: rotate(22deg) translateX(-4%);
   }
   to {
-    opacity: 1;
-    transform: translateY(0);
+    transform: rotate(22deg) translateX(5%);
   }
 }
 
-.hero-rise {
-  animation: hero-rise 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+.glow-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 1px solid transparent;
+  border-radius: inherit;
+  background: radial-gradient(260px circle at var(--x, 50%) var(--y, 50%), #000, transparent) border-box;
+  mask: linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.dark .glow-card::before {
+  background: radial-gradient(260px circle at var(--x, 50%) var(--y, 50%), #fff, transparent) border-box;
+}
+@media (hover: hover) {
+  .glow-card:hover::before {
+    opacity: 1;
+  }
 }
 
-.hero-rise > *:nth-child(1) {
-  animation: hero-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
+/* Une photo ou une fiche qui en remplace une autre. */
+.flip-in {
+  animation: flip-in 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.hero-rise > *:nth-child(2) {
-  animation: hero-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
-}
-.hero-rise > *:nth-child(3) {
-  animation: hero-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
-}
-.hero-rise > *:nth-child(4) {
-  animation: hero-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
+
+@keyframes flip-in {
+  from {
+    opacity: 0;
+    transform: perspective(1200px) rotateY(48deg);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-rise,
-  .hero-rise > * {
+  .page-beams,
+  .flip-in {
     animation: none;
+  }
+}
+
+/* Cours : curseurs, perforations de pellicule. */
+.course-range {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 2.75rem;
+  background: transparent;
+  cursor: pointer;
+}
+.course-range::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 3px;
+  background: #ffffff80;
+}
+.course-range::-moz-range-track {
+  height: 3px;
+  border-radius: 3px;
+  background: #ffffff80;
+}
+.course-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 1.625rem;
+  height: 1.625rem;
+  margin-top: calc(1.5px - 0.8125rem);
+  border: 6px solid #fff;
+  border-radius: 50%;
+  background: #000;
+}
+.course-range::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 1.625rem;
+  height: 1.625rem;
+  border: 6px solid #fff;
+  border-radius: 50%;
+  background: #000;
+}
+.course-range:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+  border-radius: 0.5rem;
+}
+
+.film-holes {
+  background: repeating-linear-gradient(90deg, transparent 0 9px, #fff 9px 23px, transparent 23px 32px);
+  mask: linear-gradient(#000, #000) center / 100% 9px no-repeat;
+}
+
+/* Feuilles du livre : la rotation, et l'ombre dans le pli. */
+.book-leaf {
+  transition: transform 1s cubic-bezier(0.3, 0, 0.2, 1);
+}
+.book-shade {
+  pointer-events: none;
+  background: linear-gradient(90deg, #0006, #0000 9%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .book-leaf {
+    transition: none;
+  }
+}
+
+.theme-icon-dark,
+html.dark .theme-icon-light {
+  display: none;
+}
+html.dark .theme-icon-dark {
+  display: block;
+}
+
+/* Transition « glitch » du thème et de la langue (lib/glitch-transition.ts). */
+.glitching::view-transition-group(root) {
+  animation-duration: 850ms;
+}
+.glitching::view-transition-image-pair(root) {
+  isolation: auto;
+}
+.glitching::view-transition-old(root),
+.glitching::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: none;
+}
+.glitching::view-transition-new(root) {
+  z-index: 2;
+}
+.glitching::view-transition-old(root) {
+  z-index: 1;
+  animation: glitch-out 850ms steps(1, end) both;
+}
+
+@keyframes glitch-out {
+  0% {
+    transform: none;
+    clip-path: inset(0);
+    filter: none;
+  }
+  8% {
+    transform: translateX(-3%);
+    clip-path: polygon(0 0, 100% 0, 100% 18%, 0 18%, 0 24%, 100% 24%, 100% 61%, 0 61%, 0 64%, 100% 64%, 100% 100%, 0 100%);
+    filter: contrast(1.6) grayscale(1);
+  }
+  16% {
+    transform: translateX(4%) skewX(-3deg);
+    clip-path: polygon(0 4%, 100% 4%, 100% 33%, 0 33%, 0 41%, 100% 41%, 100% 78%, 0 78%, 0 86%, 100% 86%, 100% 100%, 0 100%);
+    filter: invert(1) grayscale(1);
+  }
+  24% {
+    transform: translateX(-1.5%) scaleY(1.03);
+    clip-path: polygon(0 0, 100% 0, 100% 52%, 0 52%, 0 55%, 100% 55%, 100% 90%, 0 90%, 0 93%, 100% 93%, 100% 100%, 0 100%);
+    filter: contrast(2) grayscale(1);
+  }
+  34% {
+    transform: translateX(2.5%);
+    clip-path: polygon(0 9%, 100% 9%, 100% 27%, 0 27%, 0 36%, 100% 36%, 100% 70%, 0 70%, 0 74%, 100% 74%, 100% 97%, 0 97%);
+    filter: grayscale(1);
+  }
+  46%,
+  100% {
+    transform: none;
+    clip-path: inset(0);
+    filter: grayscale(1) contrast(1.3);
   }
 }

@@ -1,21 +1,24 @@
 "use client"
 
+import { useState } from "react"
+import GlowCard from "@/components/glow-card"
 import JoinForm from "@/components/join-form"
+import MemberCard from "@/components/member-card"
+import PageTitle from "@/components/page-title"
 import { useLanguage } from "@/contexts/language-context"
 
 export default function InscriptionPage() {
   const { t } = useLanguage()
+  const [card, setCard] = useState({ firstName: "", lastName: "", field: "" })
 
   return (
-    <div className="min-h-screen bg-white dark:bg-gray-900">
-      <div className="container mx-auto py-12 px-4">
-        <h1 className="text-4xl font-bold mb-8 text-center text-gray-900 dark:text-white">{t("join.title")}</h1>
-        <p className="text-lg text-center max-w-3xl mx-auto mb-12 text-gray-700 dark:text-gray-300">
-          {t("join.subtitle")}
-        </p>
-        <div className="max-w-2xl mx-auto">
-          <JoinForm />
-        </div>
+    <div className="overflow-hidden bg-white text-gray-950 dark:bg-gray-950 dark:text-white">
+      <PageTitle title={t("join.title")} subtitle={t("join.subtitle")} shape="badge" />
+      <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 py-12 md:px-8 md:py-20 lg:grid-cols-[1.2fr_1fr]">
+        <GlowCard className="p-5 md:p-10">
+          <JoinForm onEdit={setCard} />
+        </GlowCard>
+        <MemberCard {...card} />
       </div>
     </div>
   )

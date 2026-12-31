@@ -18,6 +18,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
+import Scramble from "@/components/scramble"
 import { cn } from "@/lib/utils"
 import { usePathname } from "next/navigation"
 import { ModeToggle } from "@/components/mode-toggle"
@@ -70,6 +71,7 @@ export default function Header() {
 
   const courseLinks = [
     { href: "/cours", label: t("nav.courseOverview") },
+    { href: "/cours/bases", label: t("nav.basics") },
     { href: "/cours/photographe", label: t("nav.bePhotographer") },
     { href: "/cours/videographe", label: t("nav.beVideographer") },
     { href: "/cours/montage-cadrage", label: t("nav.editingFraming") },
@@ -93,14 +95,14 @@ export default function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-white/40 bg-white/70 backdrop-blur-xl dark:border-gray-800/60 dark:bg-gray-950/70">
+    <header className="dark sticky top-0 z-50 w-full bg-black/[.985] text-white">
       <nav className="mx-auto flex max-w-7xl items-center justify-between p-3 lg:px-8" aria-label="Global">
         <div className="flex lg:flex-1">
           <Link href="/" className="-m-1.5 p-1.5" onClick={scrollToTop}>
             <span className="sr-only">Photography Club FSM</span>
             <div className="relative h-12 w-12">
               <Image
-                src="/images/photography-club-logo.png"
+                src="/images/photography-logo-white.png"
                 alt="Photography Club FSM Logo"
                 fill
                 className="object-contain"
@@ -109,7 +111,7 @@ export default function Header() {
             </div>
           </Link>
         </div>
-        <div className="hidden lg:flex lg:gap-x-8 lg:items-center">
+        <div className="hidden lg:flex lg:gap-x-5 lg:items-center xl:gap-x-7">
           {navigation.map((item) => {
             const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href))
             if (item.key === "about" || item.key === "courses") {
@@ -122,7 +124,7 @@ export default function Header() {
                       isActive ? "text-red-600 dark:text-red-400" : "hover:text-red-600 dark:hover:text-red-400 text-gray-900 dark:text-gray-100",
                     )}
                   >
-                    {item.name}
+                    <Scramble text={item.name} />
                     <ChevronDown className="h-4 w-4" />
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="start" className="w-56 bg-white dark:bg-gray-900 border-gray-200 dark:border-gray-700">
@@ -154,7 +156,7 @@ export default function Header() {
                 )}
                 onClick={scrollToTop}
               >
-                {item.name}
+                <Scramble text={item.name} />
               </Link>
             )
           })}
@@ -199,7 +201,7 @@ export default function Header() {
                             className={cn(
                               "block rounded-lg px-4 py-3 text-base font-semibold transition-colors",
                               pathname === link.href
-                                ? "bg-red-600 dark:bg-red-700 text-white"
+                                ? "bg-black text-white dark:bg-white dark:text-black"
                                 : "text-gray-900 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800",
                             )}
                           >
@@ -213,11 +215,11 @@ export default function Header() {
                     <Link
                       key={item.href}
                       href={item.href}
-                      onClick={handleLinkClick}
+                      onClick={() => handleLinkClick(item.href)}
                       className={cn(
                         "block rounded-lg px-4 py-3 text-base font-semibold transition-colors",
                         isActive
-                          ? "bg-red-600 dark:bg-red-700 text-white"
+                          ? "bg-black text-white dark:bg-white dark:text-black"
                           : "text-gray-900 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800",
                       )}
                     >
